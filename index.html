@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta name="msvalidate.01" content="9BECE59DDCCACD965F6FAAA582647259" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eserkent Şehit İbrahim Okçu Ortaokulu Atasözleri Arşivi | Berke Adanç</title>
+  <meta name="description" content="Eserkent Şehit İbrahim Okçu Ortaokulu 7/B sınıfı 348 numaralı öğrencisi Berke Adanç tarafından hazırlanan dijital atasözleri kütüphanesi ve arşivi.">
+  <meta name="keywords" content="Eserkent Şehit İbrahim Okçu Ortaokulu, atasözleri sözlüğü, Berke Adanç, 7/B 348, İzmir okul projeleri, atasözleri arşivi">
+  <meta name="author" content="Berke Adanç">
+  <meta property="og:title" content="Eserkent Şehit İbrahim Okçu Ortaokulu Atasözleri Arşivi">
+  <meta property="og:description" content="7/B 348 Berke Adanç tarafından geliştirilen dijital atasözleri rehberi.">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .card { transition: all 0.3s ease; }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 25px 30px -10px rgb(0 0 0 / 0.15); }
+    .hero-bg { background: linear-gradient(135deg, #1e40af, #3b82f6); }
+    .game-gradient { background: linear-gradient(135deg, #6366f1, #a855f7); }
+    @keyframes bounce-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .animate-bounce-slow { animation: bounce-slow 2s infinite; }
+  </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
+
+  <!-- HEADER -->
+  <header class="hero-bg text-white py-10 shadow-2xl">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h1 class="text-5xl font-bold mb-3 flex items-center justify-center gap-3">📖 Atasözleri Sözlüğü</h1>
+      <p class="text-3xl font-semibold">Eserkent Şehit İbrahim Okçu Ortaokulu</p>
+      <p class="mt-4 text-xl opacity-95 italic">"Atalarımızın Mirası, Geleceğin Kodları"</p>
+    </div>
+  </header>
+
+  <!-- GÜNÜN ATASÖZÜ -->
+  <div class="max-w-4xl mx-auto px-6 py-6">
+    <div id="daily-proverb" class="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl border border-yellow-200 dark:border-yellow-900 text-center">
+      <p class="text-xs uppercase tracking-widest font-bold text-yellow-500 mb-3">📅 GÜNÜN ATASÖZÜ</p>
+      <h2 id="dp-proverb" class="text-2xl font-black text-gray-800 dark:text-white mb-4 italic"></h2>
+      <p id="dp-meaning" class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed"></p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 py-10">
+
+    <!-- TAHMİN MOTORU -->
+    <div class="max-w-4xl mx-auto mb-16">
+      <div class="game-gradient rounded-[2.5rem] p-10 shadow-2xl text-white text-center border-4 border-white/20 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+        <h2 class="text-3xl font-black mb-6 flex items-center justify-center gap-3 tracking-tighter">
+          <i class="fas fa-brain text-yellow-300 animate-pulse"></i> ATASÖZÜ TAHMİN MOTORU
+        </h2>
+        <div id="game-area" class="space-y-6">
+          <div class="bg-black/30 p-8 rounded-3xl backdrop-blur-md border border-white/10 shadow-inner">
+            <p class="text-xs uppercase tracking-[0.3em] font-bold text-yellow-300 mb-3">SİSTEMİN VERDİĞİ ANLAM</p>
+            <p class="text-2xl font-semibold italic leading-relaxed" id="game-meaning">"Yeni bir soru yükleniyor..."</p>
+          </div>
+          <div id="game-options" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div class="flex flex-col items-center gap-4 mt-6">
+            <button onclick="nextQuestion()"
+                    class="bg-white text-indigo-600 px-12 py-4 rounded-2xl font-black text-xl hover:bg-yellow-400 hover:text-gray-900 transition-all shadow-xl active:scale-95 flex items-center gap-3">
+              <i class="fas fa-forward"></i> SIRADAKİ SORU
+            </button>
+            <p id="game-feedback" class="h-8 font-bold text-2xl tracking-tight transition-all duration-300"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOŞLUK DOLDURMA -->
+    <div class="max-w-4xl mx-auto mb-16">
+      <div class="bg-white dark:bg-gray-800 rounded-[2.5rem] p-10 shadow-2xl border border-gray-200 dark:border-gray-700">
+        <h2 class="text-3xl font-black mb-6 flex items-center justify-center gap-3 text-gray-800 dark:text-white tracking-tighter">
+          <i class="fas fa-pencil-alt text-blue-500"></i> BOŞLUK DOLDURMA
+        </h2>
+        <div class="bg-gray-100 dark:bg-gray-900 p-8 rounded-3xl text-center mb-6">
+          <p class="text-xs uppercase tracking-widest font-bold text-blue-500 mb-3">EKSİK KELİMEYİ BUL</p>
+          <p id="fill-question" class="text-2xl font-semibold text-gray-800 dark:text-white leading-relaxed italic"></p>
+        </div>
+        <div class="flex gap-4 max-w-xl mx-auto mb-4">
+          <input id="fill-input" type="text" placeholder="Eksik kelimeyi yaz..."
+                 class="flex-1 px-6 py-4 text-xl rounded-2xl border-2 border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-white outline-none focus:border-blue-500 transition-all">
+          <button onclick="checkFill()"
+                  class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl font-black text-xl transition-all active:scale-95">
+            <i class="fas fa-check"></i>
+          </button>
+        </div>
+        <div class="text-center">
+          <p id="fill-feedback" class="h-8 font-black text-2xl mb-4 transition-all duration-300"></p>
+          <button onclick="nextFill()"
+                  class="bg-gray-100 dark:bg-gray-700 hover:bg-blue-600 hover:text-white text-gray-700 dark:text-gray-200 px-10 py-3 rounded-2xl font-bold text-lg transition-all active:scale-95">
+            <i class="fas fa-forward"></i> Sonraki
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARAMA -->
+    <div class="mb-10">
+      <div class="relative max-w-3xl mx-auto">
+        <input id="searchInput" type="text" placeholder="Atasözü veya anlam ara... (Örn: Sabır, Emek)"
+               class="w-full pl-14 pr-8 py-6 text-xl rounded-3xl shadow-2xl border-0 focus:ring-4 focus:ring-blue-400 dark:bg-gray-900 dark:text-white outline-none transition-all">
+        <i class="fas fa-search absolute left-7 top-1/2 -translate-y-1/2 text-3xl text-blue-500"></i>
+      </div>
+    </div>
+
+    <!-- ALFABE -->
+    <div class="flex flex-wrap gap-3 justify-center mb-12" id="alphabet"></div>
+
+    <!-- KARTLAR -->
+    <div id="results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white dark:bg-gray-900 py-10 text-center border-t mt-16 shadow-inner">
+    <p class="text-xl font-black tracking-widest text-blue-600 dark:text-blue-400">Eserkent Şehit İbrahim Okçu Ortaokulu</p>
+    <p class="mt-2 text-gray-500 dark:text-gray-400 font-medium italic">"Kodla Yazılan, Sözle Yaşayan Bilgi"</p>
+  </footer>
+
+  <script>
+    const proverbsData = [
+      { proverb: "Acele giden ecele gider", meaning: "Aceleyle hareket eden kişi tehlikeye girer ve zarar görür." },
+{ proverb: "Acele ile menzil alınmaz", meaning: "Aceleyle hedefe ulaşılamaz, sabır ve planlama gerekir." },
+{ proverb: "Acele yürüyen yolda kalır", meaning: "Aceleyle hareket eden kişi işini berbat eder ve geride kalır." },
+{ proverb: "Aceleci sinek süte düşer", meaning: "Sabırsızlık insanı kötü duruma düşürür." },
+{ proverb: "Acemi nalbant gibi kâh nalına vurur, kâh mıhına", meaning: "Deneyimsiz kişi işini düzgün yapamaz, bir türlü tutturamaz." },
+{ proverb: "Acı patlıcanı kırağı çalmaz", meaning: "Huysuz ve geçimsiz insanlara kimse dokunmaz, onlardan uzak durur." },
+{ proverb: "Acıkan ne olsa yer, acıyan ne olsa söyler", meaning: "Açlık ve acı insanı kontrolsüz kılar." },
+{ proverb: "Acındırırsan arsız olur, acıktırırsan hırsız olur", meaning: "İnsana ya çok acınılırsa yüzsüzleşir ya da çok aç bırakılırsa yanlış yola girer." },
+{ proverb: "Adam adama gerek olmasa her biri bir dağ başında olurdu", meaning: "İnsanlar birbirine muhtaçtır, toplum halinde yaşamak zorunludur." },
+{ proverb: "Adam adamı bir kere aldatır", meaning: "Dürüst bir insan yalnızca bir kez kandırılabilir, ikincisine fırsat vermez." },
+{ proverb: "Adam iş başında belli olur", meaning: "Kişinin gerçek değeri ve karakteri çalışırken, zor anlarda ortaya çıkar." },
+{ proverb: "Adam olana bir söz yeter", meaning: "Anlayışlı ve olgun kişiye bir kez söylenmesi yeterlidir." },
+{ proverb: "Adam yanıla yanıla, pehlivan yenile yenile", meaning: "Hatalardan ders alarak olgunlaşılır, mağlubiyetlerden güç kazanılır." },
+{ proverb: "Adamın yere bakanından, suyun sessiz akanından kork", meaning: "Sessiz ve sakin görünenlerin içinde büyük tehlikeler gizli olabilir." },
+{ proverb: "Ah alan onmaz", meaning: "Başkalarının bedduasını alan kişi hiçbir zaman huzur bulamaz." },
+{ proverb: "Ahmak misafir ev sahibini ağırlar", meaning: "Akılsız ve görgüsüz misafir ev sahibini zor duruma düşürür." },
+{ proverb: "Ak gün ağartır, kara gün karartır", meaning: "İyi günler insanı güzelleştirir, kötü günler ise yıpratır." },
+{ proverb: "Akacak kan damarda durmaz", meaning: "Başa gelecek olan kaçınılmazdır, kader engellenemez." },
+{ proverb: "Akan su yosun tutmaz", meaning: "Sürekli hareket eden ve aktif olan kişi durgunlaşmaz ve körelmez." },
+{ proverb: "Akarsu pislik tutmaz", meaning: "Sürekli çalışan ve aktif olan temiz kalır, kirlilik duran şeylere yapışır." },
+{ proverb: "Akıl akıldan üstündür", meaning: "Her insanın aklı farklıdır, başkasının fikrine danışmak faydalı olabilir." },
+{ proverb: "Akıl para ile satılmaz", meaning: "Zeka ve bilgelik parayla elde edilemez, bunlar kişinin kendi çabasıyla kazanılır." },
+{ proverb: "Akıl yaşta değil, baştadır", meaning: "Akıllılık yaşla değil, kişinin kavrayışı ve deneyimiyle ilgilidir." },
+{ proverb: "Akıl yiğide sermayedir", meaning: "Zeka ve anlayış, bir insan için en değerli servettir." },
+{ proverb: "Akıllar pazara çıkarmışlar, herkes yine kendi aklını almış", meaning: "İnsanlar başkalarının fikirlerine kulak vermek yerine kendi bildiklerinde ısrar ederler." },
+{ proverb: "Akıllı düşman, akılsız dosttan hayırlıdır", meaning: "Zeki bir düşman seni uyarır, aptal bir dost ise farkında olmadan zarar verir." },
+{ proverb: "Akıllı düşününceye kadar deli oğlunu everir", meaning: "Temkinli davrananlar fırsatı kaçırırken, cesur ve çabuk kararlar verenler sonuç alır." },
+{ proverb: "Akıllı köprü arayıncaya dek deli suyu geçer", meaning: "Çok hesap yapanlar fırsatı kaçırır, hızlı davrananlar başarıya ulaşır." },
+{ proverb: "Akılsız başın cezasını ayaklar çeker", meaning: "Düşüncesizce verilen kararların bedelini başkası öder ya da tüm vücut çeker." },
+{ proverb: "Akıntıya kürek çekilmez", meaning: "Güçlü bir akışa veya değiştirilmesi imkansız duruma karşı direnmenin yararı olmaz." },
+{ proverb: "Al elmaya taş atan çok olur", meaning: "Güzel, değerli ve başarılı olan şeylere çekemeyen ve kötü niyetli kişiler çok saldırır." },
+{ proverb: "Alet işler, el övünür", meaning: "Asıl işi yapan araç ya da kişi iken başkası şan ve övgü toplar." },
+{ proverb: "Alim unutmuş, kalem unutmamış", meaning: "Yazılanlar hiç unutulmaz, söylenenler silinip gidebilir." },
+{ proverb: "Allah dağına göre kar verir", meaning: "Yüce güç, herkese taşıyabileceği kadar yük verir." },
+{ proverb: "Allah doğrunun yardımcısıdır", meaning: "Dürüst ve haklı olanın yanında ilahi bir destek vardır." },
+{ proverb: "Alna yazılan başa gelir", meaning: "Kader ne ise o olur, başa gelecek olan kaçınılmazdır." },
+{ proverb: "Altın anahtar her kapıyı açar", meaning: "Para ve güç, her türlü engeli aşmayı kolaylaştırır." },
+{ proverb: "Altın ateşte, insan mihnette belli olur", meaning: "Gerçek değer ancak zor koşullarda ve sınavlarda ortaya çıkar." },
+{ proverb: "Altın yere düşmekle pul olmaz", meaning: "Gerçek değer hiçbir koşulda kaybolmaz, değerli olan her zaman değerlidir." },
+{ proverb: "Altının kıymetini sarraf bilir", meaning: "Bir şeyin veya kişinin gerçek değerini ancak o konunun uzmanı anlayabilir." },
+{ proverb: "Alçak at binmeye kolay, öksüz çocuk dövmeye kolay", meaning: "Güçsüz ve savunmasız olanlara zorbalık yapmak kolaydır ama bu büyük bir ahlaksızlıktır." },
+{ proverb: "Alçak uçan yüce konar, yüce uçan alçak konar", meaning: "Mütevazı davranan yükselir, kibirli ve gözü yüksekte olan düşer." },
+{ proverb: "Aman diyene kılıç kalkmaz", meaning: "Af dileyen ve teslim olana karşı güç kullanılmaz." },
+{ proverb: "Anlayana sivrisinek saz, anlamayana davul zurna az", meaning: "Anlayışlı birine küçük bir ipucu yeter, kavrayışsız birine ne yapsan fayda etmez." },
+{ proverb: "Araba devrilince yol gösteren çok olur", meaning: "İş işten geçtikten sonra akıl veren çok olur, ama önceden uyaran az bulunur." },
+{ proverb: "Arife tarif gerekmez", meaning: "Anlayışlı ve zeki kişiye her şeyi anlatmaya gerek yoktur, ima yeter." },
+{ proverb: "Arkadaşını söyle, kim olduğunu söyleyeyim", meaning: "İnsanın kimliği ve karakteri büyük ölçüde çevresindeki insanlardan anlaşılır." },
+{ proverb: "Arslan kocayınca sıçan deliği gözetir", meaning: "Güçlü olan bile yaşlanınca zayıflar ve küçüklere muhtaç olur." },
+{ proverb: "Arı bal alacak çiçeği bilir", meaning: "Zeki ve deneyimli kişi fayda sağlayacağı yeri ve kişiyi çok iyi tanır." },
+{ proverb: "Aslan yattığı yerden belli olur", meaning: "Büyük ve güçlü olan kişi bulunduğu ortamda hemen fark edilir." },
+{ proverb: "Aşk olmayınca meşk olmaz", meaning: "Bir işi sevmeden yapılırsa o işte ustalaşmak mümkün olmaz." },
+{ proverb: "At binicisini tanır", meaning: "Her kişi zamanla yakınındaki insanların gerçek niyetini ve karakterini öğrenir." },
+{ proverb: "At ölür meydan kalır, yiğit ölür şan kalır", meaning: "Kişi ölür ama bıraktığı iz ve şan ölümsüz kalır." },
+{ proverb: "Ata dost gibi bakmalı, düşman gibi binmeli", meaning: "Bir şeye veya kişiye değer verirken dikkatli ve temkinli olunmalıdır." },
+{ proverb: "Ateş düştüğü yeri yakar", meaning: "Bela ve dert, kimi vurursa onu yakar; başkası o acıyı tam anlayamaz." },
+{ proverb: "Ateş olmayan yerden duman çıkmaz", meaning: "Her söylentinin arkasında mutlaka bir gerçek payı vardır." },
+{ proverb: "Atlar tepişir, arada eşekler ezilir", meaning: "Güçlülerin kavgasında zayıflar zarar görür." },
+{ proverb: "Attığın taş ürküttüğün kuşa değmez", meaning: "Harcanan emek ve kaynak, elde edilen sonuçla orantılı değildir." },
+{ proverb: "Ayağını yorganına göre uzat", meaning: "İmkanlarını aşan harcamalar yapma, gücün yettiği kadar yaşa." },
+{ proverb: "Az söyle, çok dinle", meaning: "Konuşmaktan çok dinlemek daha fazla şey öğretir ve insanı daha bilge kılar." },
+{ proverb: "Az tamah çok ziyan getirir", meaning: "Küçük bir açgözlülük büyük kayıplara yol açabilir." },
+{ proverb: "Azıcık aşım, kaygısız başım", meaning: "Az ama kendine yeten bir yaşam, büyük kaygılardan uzak huzurlu bir hayat sağlar." },
+{ proverb: "Azıksız yola çıkanın gözü el torbasında kalır", meaning: "Hazırlıksız yola çıkan başkalarına muhtaç olur." },
+{ proverb: "Az yaşa, uz yaşa", meaning: "Ömrün uzunluğu değil, kalitesi ve faydası önemlidir." },
+{ proverb: "Ağlamayan çocuğa meme vermezler", meaning: "Hakkını aramayan, isteğini belli etmeyen kişi istediğini elde edemez." },
+{ proverb: "Ağlarsa anam ağlar, başkası yalan ağlar", meaning: "Gerçekten üzülen sadece annen gibi en yakınlarındır, başkalarının üzüntüsü sahtecilik olabilir." },
+{ proverb: "Ağır git ki yol alasın", meaning: "Aceleci olmadan, adım adım ilerlemek daha sağlam ve kalıcı sonuçlar verir." },
+{ proverb: "Ağır taş yerinden oynamaz", meaning: "Değerli ve köklü olan şeyler kolayca yerinden edilemez." },
+{ proverb: "Ağaç yaşken eğilir", meaning: "Eğitim ve alışkanlıklar küçük yaşta verilirse daha kalıcı olur." },
+{ proverb: "Ağacı kurt, insanı dert yer", meaning: "Ağacı böcek içten çürüttüğü gibi, insanı da dert ve kaygı içten eritir." },
+{ proverb: "Açma sırrını dostuna, o da söyler dostuna", meaning: "Sırları kimseyle paylaşmamak gerekir, çünkü sırlar ağızdan ağıza yayılır." },
+{ proverb: "Açılan solar, ağlayan güler", meaning: "Hiçbir durum kalıcı değildir, iyi günler de kötü günler de geçer." },
+{ proverb: "Aş taşınca kepçeye paha olmaz", meaning: "Bolluk zamanında her şeyin değeri düşer, kıtlıkta ise en küçük şey bile değer kazanır." },
+{ proverb: "Ana gibi yar olmaz, Bağdat gibi diyar olmaz", meaning: "Anne sevgisi ve şefkati eşsizdir, hiç kimse onu tutamaz." },
+{ proverb: "Anasına bak kızını al, kenarına bak bezini al", meaning: "Bir kişiyi tanımak için ailesine, bir ürünü değerlendirmek için kenarına bak." },
+{ proverb: "Ayıpsız yar arayan kalır", meaning: "Hiçbir şeyde kusur aramadan mükemmel bir eş ya da arkadaş bulmak mümkün değildir." },
+{ proverb: "Baba ekmeği zindan ekmeği, koca ekmeği meydan ekmeği", meaning: "Babanın verdiği ekmek kısıtlı ve mahkum gibi hissettirirken, kocanın ekmeği özgür ve onurludur." },
+{ proverb: "Baba malı tez tükenir, evlat gerek kazana", meaning: "Hazır miras çabuk biter, asıl olan kendi emeğinle kazanmaktır." },
+{ proverb: "Babadan mal kalır, kemal kalmaz", meaning: "Babadan miras kalabilir ama bilgelik ve olgunluk ancak kişinin kendi çabasıyla kazanılır." },
+{ proverb: "Babanın sanatı oğula mirastır", meaning: "Ebeveynlerin mesleği ve becerisi çocuklara aktarılır." },
+{ proverb: "Babaya dayanma, karıya güvenme", meaning: "Hayatta hiç kimseye körü körüne güvenmemeli, kendi ayaklarının üzerinde durmalısın." },
+{ proverb: "Baca eğri de olsa dumanı doğru çıkar", meaning: "Dışarıdan kusurlu görünen bir şey, özünde doğru ve faydalı olabilir." },
+{ proverb: "Baht olmayınca başta, ne kuruda biter ne yaşta", meaning: "Şans ve kader yardım etmezse hiçbir çaba sonuç vermez." },
+{ proverb: "Bakarsan bağ, bakmazsan dağ", meaning: "İlgilenip emek verirsen her şey düzelir, ihmal edersen her şey berbat olur." },
+{ proverb: "Bal bal demekle ağız tatlanmaz", meaning: "Bir şeyi söylemek onu gerçekleştirmez, eylem olmadan söz boştur." },
+{ proverb: "Bal olan yerde sinek de olur", meaning: "Her güzel ve değerli şeyin etrafında istismar etmek isteyen kişiler de bulunur." },
+{ proverb: "Bal tutan parmağını yalar", meaning: "İyi bir işin içinde olan kişi onun nimetlerinden yararlanır." },
+{ proverb: "Balık ağa girdikten sonra aklı başına gelir", meaning: "İnsan başı belaya girdikten sonra tedbirli olmayı düşünür, ama iş işten geçmiştir." },
+{ proverb: "Balık baştan kokar", meaning: "Bozulma ve kötülük en tepeden, yöneticiden başlar." },
+{ proverb: "Baskın basanındır", meaning: "Öne geçen ve harekete geçen kişi avantajı ele geçirir." },
+{ proverb: "Baş nereye giderse, ayak da oraya gider", meaning: "Büyükler ne yaparsa küçükler de onları örnek alır ve öyle davranır." },
+{ proverb: "Baş sağ olursa börk çok bulunur", meaning: "Önemli olan hayatta ve sağlıklı kalmaktır, diğer eksikler zamanla giderilir." },
+{ proverb: "Başa gelen çekilir", meaning: "Başa gelen zorlukların ve sıkıntıların çekilmekten başka çaresi yoktur." },
+{ proverb: "Başak büyüdükçe boynunu eğer", meaning: "Gerçekten değerli ve olgun olan kişi ne kadar büyüse de mütevazı kalır." },
+{ proverb: "Bedava sirke baldan tatlıdır", meaning: "Karşılıksız verilen en küçük şey bile çok değerli gelir." },
+{ proverb: "Beleş atın dişine bakılmaz", meaning: "Bedava olarak elde edilen şeyin kusurunu araştırmak doğru değildir." },
+{ proverb: "Besle kargayı, oysun gözünü", meaning: "Nankör kişiye yapılan iyilik sonunda kötülükle karşılık bulur." },
+{ proverb: "Beterin beteri var", meaning: "Ne kadar kötü bir durum olursa olsun, daha kötüsü de olabilir." },
+{ proverb: "Bilmemek ayıp değil, sormamak ayıp", meaning: "Bir şeyi bilmemek utanılacak bir şey değildir, ama öğrenmek için sormamak ayıptır." },
+{ proverb: "Bin bilsen de bir bilene danış", meaning: "Ne kadar bilgili olursan ol, başkalarının fikrine başvurmak her zaman faydalıdır." },
+{ proverb: "Bin dost az, bir düşman çok", meaning: "Dost ne kadar çok olsa azdır, düşman ise bir tane bile fazladır." },
+{ proverb: "Bin nasihatten bir musibet yeğdir", meaning: "Kötü bir deneyim, yüzlerce öğütten daha fazla şey öğretir." },
+{ proverb: "Bir baba dokuz oğlu besler, dokuz oğul bir babayı beslemez", meaning: "Ebeveynler çocukları için her fedakarlığı yapar, ama çocuklar çoğu zaman aynı vefayı göstermez." },
+{ proverb: "Bir deli kuyuya taş atmış, kırk akıllı çıkaramamış", meaning: "Bir aptalın yapabileceği bir hatayı düzeltmek çok akıllı insanın bile gücünü aşabilir." },
+{ proverb: "Bir elin nesi var, iki elin sesi var", meaning: "Birlikten güç doğar, yardımlaşmak büyük işler başarır." },
+{ proverb: "Bir fincan kahvenin kırk yıl hatırı vardır", meaning: "Küçük bir iyilik ve ikram bile çok uzun süre hatırlanır ve takdir görür." },
+{ proverb: "Bir çiçekle bahar olmaz", meaning: "Tek bir iyi şey veya kişi büyük bir değişim yaratmak için yetmez." },
+{ proverb: "Bir söz ara bozar, bir söz ara düzer", meaning: "Söz hem ilişkileri bozabilir hem de onarabilir, dil çok güçlüdür." },
+{ proverb: "Bir sürçen atın başı kesilmez", meaning: "Bir kez hata yapan kişi hemen cezalandırılmaz, herkes yanılabilir." },
+{ proverb: "Birlikten kuvvet doğar", meaning: "İnsanlar bir arada ve uyum içinde olduklarında çok daha güçlü olurlar." },
+{ proverb: "Boş fıçı çok langırdar", meaning: "İçi boş, bilgisiz ve değersiz kişiler en çok gürültü çıkaranlar olur." },
+{ proverb: "Borcun iyisi vermek, derdin iyisi ölmek", meaning: "Borcun en iyi çözümü onu ödemek, derdin en kesin çözümü ise ölümdür." },
+{ proverb: "Borç yiğidin kamçısıdır", meaning: "Borç insanı çalışmaya ve harekete geçmeye zorlar." },
+{ proverb: "Borçlunun dili kısa gerek", meaning: "Borçlu olan kişi alacaklısının karşısında fazla konuşamaz, saygılı olmak zorundadır." },
+{ proverb: "Boynuz kulaktan sonra çıkar, ama kulağı geçer", meaning: "Sonradan gelenler bazen öncekilerden daha güçlü ve etkili olabilir." },
+{ proverb: "Bozacının şahidi şıracı", meaning: "Birbirini kayıran kişiler birbirinin yanlışlarını haklı gösterirler." },
+{ proverb: "Bugünkü işini yarına bırakma", meaning: "Yapılacak işleri ertelemek yerine zamanında yerine getirmek gerekir." },
+{ proverb: "Bugünkü tavuk yarınki kazdan iyidir", meaning: "Eldeki küçük bir fırsat, ileride gelebilecek büyük fırsattan daha değerlidir." },
+{ proverb: "Bulanık su, balıkçının yarı kazancıdır", meaning: "Karmaşık ve belirsiz ortamlar, kurnaz kişilere fırsatlar yaratır." },
+{ proverb: "Burun yüzden düşmez", meaning: "Yakın akraba veya sevdikler ne kadar sorun çıkarırsa çıkarsın, onlardan vazgeçilmez." },
+{ proverb: "Bülbülü altın kafese koymuşlar, ah vatanım demiş", meaning: "Maddi zenginlik ve konfor, özgürlük ve vatan sevgisinin yerini tutamaz." },
+{ proverb: "Bülbülün çektiği dili belası", meaning: "İnsanın başına gelen belalar çoğunlukla kendi konuşmasından ve sözlerinden kaynaklanır." },
+{ proverb: "Büyük balık küçük balığı yer", meaning: "Güçlü olanlar zayıfları ezer ve sömürür." },
+{ proverb: "Büyük lokma ye, büyük söz söyleme", meaning: "İstediğin kadar ye ama sözünde ölçülü ol, büyük laflar etme." },
+{ proverb: "Bıçak yarası onulur, dil yarası onulmaz", meaning: "Fiziksel yaralar iyileşir ama kötü sözlerin bıraktığı iz çok daha kalıcıdır." },
+{ proverb: "Böyle gelmiş böyle gider", meaning: "Değişmesi çok zor olan köklü adetler ve alışkanlıklar hep aynı kalır." },
+{ proverb: "Bükemediğin eli öpeceksin", meaning: "Gücünün yetmediği kişiye karşı boyun eğmek ve saygı göstermek zorunda kalırsın." },      
+{ proverb: "Cahile söz anlatmak, deveye hendek atlatmaktan güçtür", meaning: "Anlayışsız ve bilgisiz birine bir şey öğretmek neredeyse imkansızdır." },
+{ proverb: "Cahilin dostluğundan alimin düşmanlığı yeğdir", meaning: "Cahil bir dostun zararı, akıllı bir düşmanın zararından daha büyük olabilir." },
+{ proverb: "Cambaz ipte, balık dipte gerek", meaning: "Her canlı ve insan kendi doğal ortamında en iyi şekilde yaşar ve çalışır." },
+{ proverb: "Cami ne kadar büyük olsa imam bildiğini okur", meaning: "Şartlar ne olursa olsun, yetkili kişi kendi bildiği yöntemi uygular." },
+{ proverb: "Can boğazdan gelir", meaning: "İnsan beslenmek zorundadır, yaşamak için yemek şarttır." },
+{ proverb: "Can çıkmadan huy çıkmaz", meaning: "İnsanın karakteri ve alışkanlıkları ölene kadar değişmez." },
+{ proverb: "Cana gelecek mala gelsin", meaning: "Zarar cana değil mala gelsin, can sağlığı her şeyden önemlidir." },
+{ proverb: "Canı yanan eşek atı geçer", meaning: "Zor durumda kalan ve acı çeken kişi, kapasitesinin çok üzerinde güç gösterir." },
+{ proverb: "Cefayı çekmeyen sefanın kadrini bilemez", meaning: "Zorluğu yaşamayan kişi rahatlığın ve güzelliğin değerini anlayamaz." },
+{ proverb: "Cennet de bu dünyada cehennem de", meaning: "Mutluluk ve mutsuzluk, cennet ve cehennem bu dünyada yaşanır." },
+{ proverb: "Cins horoz yumurta da öter", meaning: "Soylu ve değerli olan kişi her koşulda ve durumda kendini belli eder." },
+{ proverb: "Cins kedi ölüsünü göstermez", meaning: "Onurlu ve değerli kişi zayıflığını ve acılarını başkalarına göstermez." },
+{ proverb: "Cömert derler maldan ederler, yiğit derler candan ederler", meaning: "Cömertlik mal, yiğitlik ise can pahasına elde edilir." },
+{ proverb: "Cömert ile nekesin harcı birdir", meaning: "Cömert kişi bilerek verir, cimri ise istemeden kaybeder, ikisi de aynı sonuca ulaşır." },
+{ proverb: "Çalma elin kapısını, çalarlar kapını", meaning: "Başkasına kötülük yapma, aynısı sana da gelir." },
+{ proverb: "Çalışan kazanır", meaning: "Emek veren ve çalışan kişi mutlaka karşılığını alır." },
+{ proverb: "Çalışmak ibadetin yarısıdır", meaning: "Çalışmak ve emek vermek, dini bir ibadet kadar değerli ve önemlidir." },
+{ proverb: "Çam sakızı, çoban armağanı", meaning: "Küçük ve değersiz bir hediyeyi ifade etmek için kullanılır." },
+{ proverb: "Çarık çarıkla, sarık sarıkla", meaning: "Herkes kendi dengi ve eşitiyle bir araya gelir." },
+{ proverb: "Çağrılan yere erinme, çağrılmayan yere görünme", meaning: "Davet edildiğin yere isteksiz gitme, davet edilmediğin yere de gitme." },
+{ proverb: "Çekişmeden pekişilmez", meaning: "Tartışma ve sürtüşme olmadan ilişkiler sağlamlaşmaz, güçlenmez." },
+{ proverb: "Çirkefe taş atma, üstüne sıçrar", meaning: "Kötü ve pis işlere karışma, sonunda zarar sana döner." },
+{ proverb: "Çivi çiviyi söker", meaning: "Bir sorunu çözmek için bazen aynı türden bir şey kullanmak gerekir." },
+{ proverb: "Çivi çıkar ama yeri kalır", meaning: "Yapılan hatalar ve yaşanan olayların izleri sonsuza kadar kalır." },
+{ proverb: "Çobansız koyunu kurt kapar", meaning: "Başıboş ve korumasız bırakılan her şey kötü niyetlilerin eline geçer." },
+{ proverb: "Çocuk düşe kalka büyür", meaning: "İnsanlar hatalar yaparak ve onlardan ders çıkararak olgunlaşır." },
+{ proverb: "Çocuktan al haberi", meaning: "Çocuklar gördüklerini ve bildiklerini içtenlikle söyler, onlardan doğruyu öğrenebilirsin." },
+{ proverb: "Çok gezen çok bilir", meaning: "Farklı yerleri ve insanları gören kişi çok daha fazla deneyim ve bilgi edinir." },
+{ proverb: "Çok konuşan çok yanılır", meaning: "Çok konuşan kişi kaçınılmaz olarak çok hata yapar." },
+{ proverb: "Çok söz yalansız, çok para haramsız olmaz", meaning: "Çok konuşan mutlaka yalan söyler, çok para kazanan mutlaka haksız kazanır." },
+{ proverb: "Çok yaşayan bilmez, çok gezen bilir", meaning: "Hayat tecrübesi yaşa değil, görüp geçirilen deneyimlere bağlıdır." },
+{ proverb: "Çoğu zarar, azı karar", meaning: "Her şeyin fazlası zararlıdır, ölçülü olmak en doğrusudur." },
+{ proverb: "Çul içinde arslan yatar", meaning: "Değerli ve güçlü kişiler sade ve mütevazı bir görünüm altında saklı olabilir." },
+{ proverb: "Çürük tahta çivi tutmaz", meaning: "Temelsiz ve sağlamsız bir yapıya hiçbir şey tutunamaz." },
+{ proverb: "Çıkacak kan damarda durmaz", meaning: "Başa gelecek olan kaçınılmazdır, kader engellenemez." },
+{ proverb: "Çıngıraklı deve kaybolmaz", meaning: "Kendini belli eden ve göze çarpan kişi kaybolup gidemez." },
+{ proverb: "Çabuk parlayan çabuk söner", meaning: "Hızlı yükselen ve parlayanlar genellikle çabuk söner ve yok olur." },
+{ proverb: "Çıkmayan candan umut kesilmez", meaning: "Hayatta olduğu sürece her şey mümkündür, ümit hiç tükenmez." },
+{ proverb: "Çürük iple kuyuya inilmez", meaning: "Güvenilmez ve sağlamsız kişilere veya araçlara dayanarak tehlikeli işlere girişilmez." },
+{ proverb: "Çaydaki balığa yağ kızartma", meaning: "Zaten ihtiyacından fazlasına sahip olana daha fazla vermek israftır." },
+{ proverb: "Dağ dumansız, insan hatasız olmaz", meaning: "Hiç hata yapmayan insan yoktur, herkes yanılabilir." },
+{ proverb: "Damdan düşen, damdan düşenin halini bilir", meaning: "Bir derdi ya da zorluğu ancak aynı şeyi yaşayan kişi gerçekten anlayabilir." },
+{ proverb: "Damlaya damlaya göl olur", meaning: "Küçük birikimler zamanla büyük sonuçlar doğurur." },
+{ proverb: "Danışan dağı aşmış, danışmayan yolu şaşmış", meaning: "Başkalarına danışarak iş yapan başarıya ulaşır, danışmayan ise yolunu kaybeder." },
+{ proverb: "Darı unundan baklava, incir ağacından oklava olmaz", meaning: "Kalitesiz malzemeden kaliteli ürün çıkmaz, her şeyin bir sınırı vardır." },
+{ proverb: "Davetsiz gelen döşeksiz oturur", meaning: "Çağrılmadan gelen kişi en kötü yere razı olmak zorundadır." },
+{ proverb: "Davulun sesi uzaktan hoş gelir", meaning: "İşin içinde olmayanlar o işi çok kolay sanır." },
+{ proverb: "Dağ dağa kavuşmaz, insan insana kavuşur", meaning: "İnsanlar arasında mutlaka bir kavuşma olur, yollar bir gün kesişir." },
+{ proverb: "Dağ yürümezse abdal yürür", meaning: "İş kendiliğinden gelmiyorsa sen harekete geç ve üstüne git." },
+{ proverb: "Deli dostun olacağına akıllı düşmanın olsun", meaning: "Düşüncesiz bir dost, akıllı bir düşmandan daha fazla zarar verir." },
+{ proverb: "Deliden al uslu haberi", meaning: "Çekinmeden konuşan kişilerden gerçeği öğrenebilirsin." },
+{ proverb: "Demir nemden, insan gamdan çürür", meaning: "Demiri nem nasıl yok ederse, insanı da dert ve keder öyle eritir." },
+{ proverb: "Demir tavında dövülür", meaning: "Her işin uygun bir zamanı vardır, fırsatı kaçırmamak gerekir." },
+{ proverb: "Dene altını mihenk taşında, dene insanı bir başında", meaning: "Altının saflığı mihenk taşıyla anlaşılır, insanın değeri ise zor anlarda ortaya çıkar." },
+{ proverb: "Denenmişi denemek ahmaklıktır", meaning: "Bir şeyin işe yaramadığı anlaşıldıktan sonra tekrar denemek akılsızlıktır." },
+{ proverb: "Denize düşen yılana sarılır", meaning: "Büyük tehlike ve çaresizlik anında insan her türlü yardıma sarılır." },
+{ proverb: "Derdini söylemeyen derman bulamaz", meaning: "Sorununu açıkça ifade etmeyen kişi çözüm ve yardım bulamaz." },
+{ proverb: "Derin su yavaş akar", meaning: "Gerçekten bilgili ve değerli kişiler kendini fazla belli etmez, sessiz sedasız hareket eder." },
+{ proverb: "Dereyi görmeden paçayı sıvama", meaning: "Bir işe başlamadan önce koşulları ve güçlüğü iyice değerlendirmelisin." },
+{ proverb: "Dert gezmiş, derman da beraberinde gezmiş", meaning: "Her sıkıntının bir çözümü vardır, dert varsa çare de mutlaka vardır." },
+{ proverb: "Dertsiz baş olmaz", meaning: "Hayatta hiç derdi olmayan insan yoktur, herkesin bir sıkıntısı vardır." },
+{ proverb: "Destursuz bağa gireni sopa ile kovarlar", meaning: "İzinsiz başkasının yerine veya işine girenin cezasını çeker." },
+{ proverb: "Deve boynuz ararken kulaktan olmuş", meaning: "Fazlasını elde etmeye çalışırken eldekini de kaybetmek." },
+{ proverb: "Deveden büyük fil var", meaning: "Ne kadar büyük ve güçlü olursan ol, her zaman senden üstünü vardır." },
+{ proverb: "Deveye boynun eğri demişler, nerem doğru ki demiş", meaning: "Her yönden kusurlu olan kişi eleştiriye cevap veremez." },
+{ proverb: "Deveyi yardan uçuran bir tutam ottur", meaning: "Büyük felaketlerin nedeni bazen çok küçük ve önemsiz görünen şeylerdir." },
+{ proverb: "Devletin malı deniz, yemeyen domuz", meaning: "Kamu malına sahip çıkmak yerine sömürmeyi meşrulaştırmaya çalışan zihniyeti eleştirir." },
+{ proverb: "Değirmenden gelenden poğaça umarlar", meaning: "İnsanlar birinin mesleğine veya imkanlarına göre ondan bir şeyler bekler." },
+{ proverb: "Dibi görünmeyen sudan geçme", meaning: "Güvenilirliği bilinmeyen ve tehlikeli görünen durumlardan uzak durmalısın." },
+{ proverb: "Dikensiz gül olmaz", meaning: "Her güzel şeyin bir zorluğu ve bedeli vardır." },
+{ proverb: "Dil yüreğin kepçesidir", meaning: "İnsan dilini kullanarak içindekini dışa vurur, dil kalbin sözcüsüdür." },
+{ proverb: "Dilenciye hıyar vermişler, eğri diye beğenmemiş", meaning: "Hiçbir hakkı olmadığı halde verilen şeyi beğenmeyip küçümseyenleri anlatır." },
+{ proverb: "Dilin kemiği yok", meaning: "Dil kolay hareket eder, söz söylemek çok kolaydır ama sonuçları ağır olabilir." },
+{ proverb: "Dimyat'a pirince giderken evdeki bulgurdan olmak", meaning: "Daha fazlasını elde etmeye çalışırken eldekini de kaybetmek." },
+{ proverb: "Dinsizin hakkından imansız gelir", meaning: "Kötü ve hain biriyle ancak onun gibi biri başa çıkabilir." },
+{ proverb: "Domuz derisi post olmaz, eski düşman dost olmaz", meaning: "Bazı şeyler özünde değişmez, gerçek düşman hiçbir zaman gerçek dost olamaz." },
+{ proverb: "Dost acı söyler", meaning: "Gerçek dost seni üzse bile eksiklerini ve hatalarını söyler." },
+{ proverb: "Dost ağlatır, düşman güldürür", meaning: "Gerçek dost sana acı gerçeği söyler, düşman ise seni yanlışta bırakır." },
+{ proverb: "Dost bin ise azdır, düşman bir ise çoktur", meaning: "İnsan ne kadar çok dosta sahip olsa azdır, düşman ise bir tane bile fazladır." },
+{ proverb: "Dost dostun ayıbını yüzüne söyler", meaning: "Gerçek dost seni aldatmaz, hatalarını yüzüne karşı söyler." },
+{ proverb: "Dost kara günde belli olur", meaning: "Gerçek dostluk ancak zor ve sıkıntılı zamanlarda anlaşılır." },
+{ proverb: "Dostluk başka, alışveriş başka", meaning: "Dostluk ilişkileri ile ticari ilişkiler birbirinden ayrı tutulmalıdır." },
+{ proverb: "Doğru söyleyeni dokuz köyden kovarlar", meaning: "Acı gerçeği söyleyenler çoğunlukla hoş karşılanmaz ve dışlanır." },
+{ proverb: "Doğru söyleyenin bir ayağı üzengide gerek", meaning: "Gerçeği söyleyen kişi tepki göreceğinden her an kaçmaya hazır olmalıdır." },
+{ proverb: "Doğru söz acıdır", meaning: "Gerçek olan şeyler duymak için her zaman hoş gelmez." },
+{ proverb: "Doğrunun yardımcısı Allah'tır", meaning: "Dürüstlükten ayrılmayan kişi zor anlarda mutlaka bir çıkış yolu bulur." },
+{ proverb: "Duvarın kulağı var", meaning: "Gizli konuşulan şeyler beklenmedik yerden duyulabilir, her yerde dikkatli olunmalıdır." },
+{ proverb: "Dünya Süleyman'a bile kalmamış", meaning: "Dünya geçicidir, en büyük servet ve güç sahipleri bile ölümlüdür." },
+{ proverb: "Dünya malı dünyada kalır", meaning: "Maddi varlıklar ölümden sonra yanımıza gitmez, geçicidir." },
+{ proverb: "Düşenin dostu olmaz", meaning: "Güç ve mevkiini kaybeden kişinin yanında duran pek az olur." },
+{ proverb: "Düşmana yarak gerek, ya düşmandan ırak gerek", meaning: "Ya güçlü olup düşmanla baş edeceksin ya da ondan uzak duracaksın." },
+{ proverb: "Düşmanın karınca ise de hor bakma", meaning: "Hiçbir düşmanı küçümseme, en zayıf görünen bile zarar verebilir." },
+{ proverb: "Eceli gelen fare kedi taşağı kaşır", meaning: "Ölüm vakti gelen kişi tehlikeyi görmezden gelir, tedbirsizce davranır." },
+{ proverb: "Eceli gelen köpek cami duvarına işer", meaning: "Sonunun yaklaştığını bilmeden pervasızca davranan kişileri anlatır." },
+{ proverb: "Edebi, edepsizden öğren", meaning: "Kötü davranışları olanları izleyerek, o hataları yapmamanın önemini anlayabilirsin." },
+{ proverb: "Eden bulur, inleyen ölür", meaning: "Harekete geçen sonuç alır, sadece dert yanan ise hiçbir şey elde edemez." },
+{ proverb: "Ekmeği ekmekçiye ver, bir ekmek de üste ver", meaning: "İşi her zaman uzmanına bırakmalı, gerekirse maliyetine katlanmalıdır." },
+{ proverb: "Ekmeğin büyüğü, hamurun çoğundan olur", meaning: "Büyük sonuçlar büyük emek ve hazırlık gerektirir." },
+{ proverb: "El el ile, değirmen yel ile", meaning: "Her işin kendine özgü bir gücü ve kaynağı vardır; insanlar da ancak birbirinin yardımıyla iş görür." },
+{ proverb: "El elden üstündür", meaning: "Kişi ne kadar yetenekli olursa olsun, ondan daha iyisinin olabileceğini unutmamalıdır." },
+{ proverb: "El eli yıkar yüzü", meaning: "İnsanlar birbirini destekleyerek daha büyük işler başarabilir." },
+{ proverb: "El elin eşeğini türkü çağırarak arar", meaning: "Başkaları senin derdine senin kadar yanmaz, olaya daha soğukkanlı yaklaşır." },
+{ proverb: "El için kuyu kazan, evvela kendi düşer", meaning: "Başkasına kötülük yapmak isteyen, o kötülüğün kurbanı olur." },
+{ proverb: "El yarası onulur, dil yarası onulmaz", meaning: "Fiziksel yaralar iyileşir ama kötü sözlerin bıraktığı iz çok daha kalıcıdır." },
+{ proverb: "El yumruğu yemeyen kendi yumruğunu değirmen taşı sanır", meaning: "Başkalarının gücünü görmeyen kişi, kendisini yenilmez zanneder." },
+{ proverb: "Elin ağzı torba değil ki büzesin", meaning: "İnsanların dedikodularını ve konuşmalarını engellemek imkansızdır." },
+{ proverb: "Elmas çamura düşse yine elmas", meaning: "Gerçek değer hiçbir koşulda yok olmaz, değerli olan her zaman değerlidir." },
+{ proverb: "Emanet eşeğin yuları gevşek olur", meaning: "Başkasına ait olan şeylere gereken özen ve titizlik gösterilmez." },
+{ proverb: "Emanete hıyanet olmaz", meaning: "Güvenilerek bırakılan bir şeye ihanet etmek en büyük ahlaki suçlardan biridir." },
+{ proverb: "Emek olmadan yemek olmaz", meaning: "Çalışıp çabalamadan bir kazanç veya başarı elde edilemez." },
+{ proverb: "Erken kalkan yol alır", meaning: "İşine vaktinde başlayan kişi, diğerlerinden daha hızlı ilerler ve başarılı olur." },
+{ proverb: "Erkeğin kalbine giden yol midesinden geçer", meaning: "İnsanı mutlu etmenin ve sevgi kazanmanın yollarından biri de güzel ikramlarda bulunmaktır." },
+{ proverb: "Esirgenen göze çöp batar", meaning: "Üzerine çok fazla düşülen, titizlikle korunan şeyler genellikle zarara uğrar." },
+{ proverb: "Eski dost düşman olmaz", meaning: "Uzun yıllar dostluk kurulan kişi ne olursa olsun düşman sayılmaz." },
+{ proverb: "Eski çamlar bardak oldu", meaning: "Devir değişti, eski imkanlar veya yöntemler artık kalmadı." },
+{ proverb: "Et tırnaktan ayrılmaz", meaning: "Birbirine çok yakın olan, akraba olan kişiler ne olursa olsun kopamazlar." },
+{ proverb: "Etme bulma dünyası", meaning: "Yapılan her hareketin, iyi veya kötü, bir gün karşılığı alınır." },
+{ proverb: "Ev alma, komşu al", meaning: "Bir yerin huzurlu olması, evin güzelliğinden çok çevredeki insanların iyi olmasına bağlıdır." },
+{ proverb: "Evdeki hesap çarşıya uymaz", meaning: "Önceden yapılan planlar, işin içine girince değişen şartlar nedeniyle gerçekleşmeyebilir." },
+{ proverb: "Evi ev eden avrat", meaning: "Bir evi gerçek anlamda yuva yapan kişi kadındır." },
+{ proverb: "Evlenenle ev alana Allah yardım eder", meaning: "Hayatında büyük sorumluluklar üstlenen kişilere yardım gelir." },
+{ proverb: "Evvel can, sonra canan", meaning: "Her şeyden önce kendi sağlığını ve hayatını korumalısın." },
+{ proverb: "Eğilen baş kesilmez", meaning: "Hatasını kabul edip teslim olan veya af dileyen kişiye şiddet uygulanmaz." },
+{ proverb: "Eğri otur, doğru söyle", meaning: "Görünüşte nasıl olursan ol, sözünde dürüst ve doğru ol." },
+{ proverb: "Eşek bile bir düştüğü yere bir daha düşmez", meaning: "En basit canlı bile aynı hatayı tekrar yapmaz, insan daha akıllı olmalıdır." },
+{ proverb: "Eşek hoşaftan ne anlar?", meaning: "Kaba ve kültürsüz kişi, inceliği ve değerli şeyleri anlayamaz." },
+{ proverb: "Eşeğe altın semer vursalar yine eşektir", meaning: "Değersiz birine ne kadar mevki veya süs verilse de özündeki karakter değişmez." },
+{ proverb: "Eşeğe cilve yap demişler, çifte atmış", meaning: "Anlayıştan yoksun birine nezaket göstermek işe yaramaz, tersine tepki alırsın." },
+{ proverb: "Eşeği dama çıkaran yine kendi indirir", meaning: "Başkasını zor duruma sokan, o durumu çözmekle de sorumludur." },
+{ proverb: "Eşeğini sağlam bağla, sonra Allah'a ısmarla", meaning: "Önce kendi önlemini tam almalı, sonra sonucu kadere bırakmalısın." },
+{ proverb: "Fakirlik ayıp değil, tembellik ayıp", meaning: "Maddi imkansızlık utanılacak bir şey değildir, asıl kötü olan çalışmamaktır." },
+{ proverb: "Fala inanma, falsız kalma", meaning: "Falın doğruluğuna körü körüne inanma ama tamamen de görmezden gelme, tedbirli ol." },
+{ proverb: "Fare, çıktığı deliği bilir", meaning: "Kurnaz kişi, girdiği tehlikeli bir durumdan nasıl kaçacağını önceden planlamıştır." },
+{ proverb: "Faydasız baş, mezara yaraşır", meaning: "Topluma ve çevresine hiçbir katkısı olmayan kişinin varlığının bir anlamı yoktur." },
+{ proverb: "Fazla aş, ya karın ağrıtır ya baş", meaning: "Her şeyin fazlası zararlıdır, ölçülü olmak gerekir." },
+{ proverb: "Fazla mal göz çıkarmaz", meaning: "İhtiyaçtan fazla olan varlığın zararı olmaz, ileride lazım olabilir." },
+{ proverb: "Fazla naz aşık usandırır", meaning: "Bir işi veya ilgiyi çok fazla yokuşa sürmek karşı tarafın bıkmasına neden olur." },
+{ proverb: "Felek, kimine kavun yedirir kimine kelek", meaning: "Kader herkese aynı şeyi vermez; kimi şanslı kimi şanssız olur." },
+{ proverb: "Fırsat her vakit ele geçmez", meaning: "Elimize geçen iyi imkanları zamanında değerlendirmeliyiz." },
+{ proverb: "Fırsat sakal altından geçer", meaning: "Fırsatlar çok hızlı gelip geçer, onları zamanında yakalayamazsın." },
+{ proverb: "Fısıltı ev yıkar", meaning: "Gizli gizli yapılan dedikodular ve söylentiler en sağlam ilişkileri bile yıkabilir." },
+{ proverb: "Fincancı katırını ürküten sayısız dayak yer", meaning: "Başkalarının işine burnunu sokan ve zarar veren kişi bunun cezasını ağır öder." },
+{ proverb: "Fukaranın düşkünü, beyaz giyer kış günü", meaning: "Yoksulun çaresizi en zor şartlarda bile gösteriş yapmaya çalışır." },
+{ proverb: "Fukaranın tavuğu tek tek yumurtlar", meaning: "Yoksulun az olan her şeyi daha da yavaş ve az gelir, imkanları hep kısıtlıdır." },
+{ proverb: "Gammaz olmasa tilki pazarda gezer", meaning: "İhbarcı ve gammazlar olmasaydı kötü insanlar rahatça dolaşırdı." },
+{ proverb: "Garibe bir selam bin altın değer", meaning: "Yalnız ve kimsesiz birine gösterilen küçük bir ilgi onun için paha biçilmezdir." },
+{ proverb: "Garibin yardımcısı Allah'tır", meaning: "Kimsesiz ve çaresiz olanların yanında ilahi bir güç vardır." },
+{ proverb: "Garip itin kuyruğu bacağı arasında gerek", meaning: "Yabancı ve güçsüz olan kişi, kendini belli etmemeli ve alçakgönüllü davranmalıdır." },
+{ proverb: "Garip kuşun yuvasını Allah yapar", meaning: "Kimsesiz ve çaresiz olanlara ilahi bir yardım mutlaka ulaşır." },
+{ proverb: "Gavura kızıp oruç yenmez", meaning: "Başka birine duyulan öfke yüzünden insanın kendi ilkelerine zarar vermemesi gerekir." },
+{ proverb: "Gavurun ekmeğini yiyen gavurun kılıcını çalar", meaning: "Birinin nimetinden yararlanan kişi, ona karşı sadakat borçludur." },
+{ proverb: "Gavurun tembeli keşiş, Müslümanın tembeli derviş olur", meaning: "Tembellik her toplumda farklı bir kılıkla ortaya çıkar ama özü aynıdır." },
+{ proverb: "Gece işi kör işi", meaning: "Karanlıkta veya gizlice yapılan işler hata ve tehlike barındırır." },
+{ proverb: "Geceler gebedir", meaning: "Zamanın ne getireceği belli olmaz, her yeni gün yeni sürprizlere gebedir." },
+{ proverb: "Gel demek kolay, git demek güçtür", meaning: "Birini davet etmek kolaydır ama onu gönderebilmek ya da ilişkiyi bitirmek çok daha zordur." },
+{ proverb: "Gelen geçer, konan göçer", meaning: "Her şey geçicidir, kalıcı olan çok azdır." },
+{ proverb: "Gelen gideni aratır", meaning: "Bazen yeni gelen durum veya kişi eskisinden daha kötü olabilir." },
+{ proverb: "Gelin eşikte oğlan beşikte", meaning: "Her şeyin bir zamanı ve sırası vardır, acele edilmemelidir." },
+{ proverb: "Gelin girmedik ev olur, ölüm girmedik ev olmaz", meaning: "Evlilik her eve nasip olmayabilir ama ölüm herkese mutlaka gelir." },
+{ proverb: "Gem almayan atın ölümü yakındır", meaning: "Dizginlenemeyen ve kuralsız davranan kişinin sonu kötü olur." },
+{ proverb: "Gemisini kurtaran kaptan", meaning: "Zor bir durumdan başarıyla çıkan ve sorumluluğunu yerine getiren kişi başarılı sayılır." },
+{ proverb: "Gençlikte para kazan, kocalıkta kur kazan", meaning: "Gençlikte maddi birikimi, olgunlukta ise bilgeliği ve saygınlığı elde etmeye çalışmalısın." },
+{ proverb: "Gençliğin kıymeti ihtiyarlıkta bilinir", meaning: "Gençken sahip olunan sağlık ve enerjinin değeri ancak yaşlılıkta anlaşılır." },
+{ proverb: "Gezen ayağa taş değer", meaning: "Çok hareket eden ve aktif olan kişi çeşitli zorluklarla karşılaşır ama bu hayatın bir parçasıdır." },
+{ proverb: "Gezen kurt aç kalmaz", meaning: "Harekete geçen, çalışan ve arayış içinde olan kişi rızkını mutlaka bulur." },
+{ proverb: "Geç olsun da güç olmasın", meaning: "Bir işin tamamlanması gecikebilir, yeter ki sonunda bir engel çıkmasın." },
+{ proverb: "Geçmişe mazi, yenmişe kuzu derler", meaning: "Geçmiş olan geçmiştir, onu değiştiremezsin; önemli olan şimdiki zamandır." },
+{ proverb: "Geçtiğin köprüleri yakma", meaning: "Geride bıraktığın ilişkilere ve fırsatlara zarar verme, ileride onlara ihtiyaç duyabilirsin." },
+{ proverb: "Gidilmeyen yer senin olmaz", meaning: "Sahip çıkmadığın ve ilgilenmediğin şeyler elinden gider." },
+{ proverb: "Gizlide gebe kalan aşikârede doğurur", meaning: "Gizlice yapılan şeyler er ya da geç herkesin gözü önünde ortaya çıkar." },
+{ proverb: "Gök gürlemeden yağmur yağmaz", meaning: "Büyük olayların gerçekleşmesi için önceden bazı belirtilerin olması gerekir." },
+{ proverb: "Göle su gelinceye kadar kurbağanın gözü patlar", meaning: "Birisi zor şartlarda sabırla beklerken, beklenen şey çok geç gelir." },
+{ proverb: "Gölgesinde oturulacak ağacın dalı kesilmez", meaning: "Sana fayda sağlayan ve koruyan kişiye veya şeye zarar verilmez." },
+{ proverb: "Gönül bir sırça saraydır, kırılırsa yapılmaz", meaning: "İnsan kalbi çok kırılgandır, bir kez kırıldığında bir daha eski haline gelemez." },
+{ proverb: "Gönül ferman dinlemez", meaning: "Sevgi ve duygular mantıkla veya zorla kontrol edilemez." },
+{ proverb: "Gönül ummadığı yere küser", meaning: "İnsan en çok güvendiği ve beklenti içinde olduğu kişilerden incinir." },
+{ proverb: "Gönülsüz namaz göğe ağmaz", meaning: "İçten gelmeden, zorla yapılan ibadet veya iş makbul sayılmaz." },
+{ proverb: "Gönülsüz yenen aş, ya karın ağrıtır ya baş", meaning: "İsteksizce yapılan şeyler mutlaka bir sıkıntıya yol açar." },
+{ proverb: "Gördün deli, savul geri", meaning: "Aklı başında olmayan ve tehlikeli kişilerden uzak durmalısın." },
+{ proverb: "Görünen dağın uzağı olmaz", meaning: "Açıkça görülen bir hedefe ulaşmak sanıldığı kadar zor değildir." },
+{ proverb: "Görünen köy kılavuz istemez", meaning: "Apaçık ortada olan gerçekleri açıklamak için ekstra kanıta gerek yoktur." },
+{ proverb: "Görünüşe aldanma", meaning: "Bir şeyin veya kişinin dış görünüşü iç gerçeğini yansıtmayabilir." },
+{ proverb: "Göz gördüğünü ister", meaning: "İnsan gördüğü ve haberdar olduğu şeyleri elde etmek ister." },
+{ proverb: "Göz görmeyince gönül katlanır", meaning: "Uzakta olanların acısı veya eksikliği daha kolay unutulur." },
+{ proverb: "Göz odur ki dağın arkasını göre, akıl odur ki başa geleceği bile", meaning: "Gerçek zeka ve görüş, görünmeyeni ve geleceği öngörebilmektir." },
+{ proverb: "Gözden ırak olan gönülden de ırak olur", meaning: "Uzaklaşan ve görülmeyen kişi zamanla unutulur ve kalpten de uzaklaşır." },
+{ proverb: "Gözlüye gizli yoktur", meaning: "Dikkatli ve anlayışlı kişilerden hiçbir şey gizli kalamaz." },
+{ proverb: "Gözü tanede olan kuşun ayağı tuzaktan kurtulmaz", meaning: "Açgözlülük ve yemi gören kişi, tehlikeyi göremez ve tuzağa düşer." },
+{ proverb: "Güneş balçıkla sıvanmaz", meaning: "Çok açık olan büyük bir gerçeği yalanlarla örtbas etmek imkansızdır." },
+{ proverb: "Gülme komşuna, gelir başına", meaning: "Başkasına gelen kötü bir durum senin de başına gelebilir." },
+{ proverb: "Gülü seven dikenine katlanır", meaning: "Sevilen bir kişi veya iş için katlanılması gereken zorluklar göze alınmalıdır." },
+{ proverb: "Gün doğmadan neler doğar", meaning: "Umutsuzluğa kapılmamalı, zaman içinde beklenmedik güzel kapılar açılabilir." },
+{ proverb: "Gün geçer, kin geçmez", meaning: "Zamanla her şey geçer ama kalplerdeki derin kinler çok uzun süre devam eder." },
+{ proverb: "Gün güne uymaz", meaning: "Her gün farklıdır, iyi günlerin hep süreceğini ya da kötü günlerin hiç bitmeyeceğini sanma." },
+{ proverb: "Gündüzün mum yakan geceyle bulamaz", meaning: "Yerli yersiz harcayan kişi, gerçekten ihtiyaç duyduğu anda hiçbir şey bulamaz." },
+{ proverb: "Güne göre kürk giyinmek gerek", meaning: "İnsan içinde bulunduğu şartlara ve zamana göre davranmalıdır." },
+{ proverb: "Güneş girmeyen eve doktor girer", meaning: "Temiz, bakımlı ve güneş alan evlerde insanlar daha sağlıklı olur." },
+{ proverb: "Güvenme dostuna, saman doldurur postuna", meaning: "En yakın arkadaşa bile körü körüne güvenmek tehlikelidir." },
+{ proverb: "Güvenme varlığa, düşersin darlığa", meaning: "Eldeki imkanlara güvenip savurganlık yapmamalı, her zaman tedbirli olunmalıdır." },
+{ proverb: "Güzel gözünden, yiğit sözünden belli olur", meaning: "Güzellik bakıştan, yiğitlik ise konuşmadan ve davranıştan anlaşılır." },
+{ proverb: "Güzele kırk günde doyulur, iyi huyluya kırk yılda doyulmaz", meaning: "Güzellik geçici bir etki bırakır, asıl kalıcı olan güzel ahlak ve karakterdir." },
+{ proverb: "Güzellik ondur, dokuzu dondur", meaning: "Güzelliğin büyük bir kısmı kıyafet ve dış görünüşten gelir." },
+{ proverb: "Gençlikte taş taşı, kocalıkta ye aşı", meaning: "Gençliğinde çalış ve kazan, yaşlılığında rahat et." },
+{ proverb: "Geniş günün de dar gezen, dar günün de geniş gezer", meaning: "Varlıklıyken tutumlu olan, darlıkta da rahat eder." },
+{ proverb: "Gerçek dost kötü günde belli olur", meaning: "Gerçek dostluk zor zamanlarda ortaya çıkar." },
+{ proverb: "Gergin ip, çabuk kopar", meaning: "Çok baskı altında tutulan veya aşırı zorlanan şeyler çabuk bozulur veya kırılır." },
+{ proverb: "Gözün ile görmediğini söyleme", meaning: "Bizzat şahit olmadığın şeyleri başkalarına aktarma, yanlış bilgi yayma." },
+{ proverb: "Gündüz yenilen hurmalar, gece mideni tırmalar", meaning: "Gündüz yapılan aşırılıkların bedeli gece çekilir, her davranışın bir sonucu vardır." },
+{ proverb: "Güttüğü iki keçi, ıslığı dağı taşı tuttu", meaning: "İşi küçük ama gürültüsü büyük olan kişileri anlatır." },
+      { proverb: "Haberi verenden alan uz gerek", meaning: "Bir haberi ileten kadar, onu alıp değerlendiren kişinin de anlayışlı ve zeki olması gerekir." },
+      { proverb: "Hacı hacı olmaz gitmekle Mekke'ye", meaning: "Sadece şekil şartlarını yerine getirmekle olgun insan olunmaz; içten gelen bir değişim şarttır." },
+      { proverb: "Hacı hacıyı Mekke'de bulur", meaning: "Aynı amaç peşinde olan veya aynı karakterdeki kişiler eninde sonunda bir araya gelirler." },
+      { proverb: "Haddini bilmeyene bildirirler", meaning: "Kendi yetki ve sınırlarını aşan kişilere, başkaları tarafından sert bir ders verilir." },
+      { proverb: "Hak deyince akan sular durur", meaning: "Doğru ve adaletli bir söz söylendiğinde, itiraz edecek bir şey kalmaz." },
+      { proverb: "Hak doğrunun yardımcısıdır", meaning: "Dürüstlükten ayrılmayan kişi, zor durumlarda her zaman bir çıkış yolu bulur." },
+      { proverb: "Hak yerde kalmaz", meaning: "Yapılan bir haksızlık veya verilen bir emek er ya da geç karşılığını bulur." },
+      { proverb: "Haklı söz haksızı Bağdat'tan çevirir", meaning: "Doğru ve mantıklı bir söz, en inatçı kişiyi bile yanlış yoldan döndürebilir." },
+      { proverb: "Hal halin yoldaşıdır", meaning: "Benzer dertleri ve durumları paylaşan insanlar birbirlerini çok daha iyi anlarlar." },
+      { proverb: "Halka verir talkını, kendi yutar salkımı", meaning: "Başkalarına öğüt verip kendisi tam tersi davranan ikiyüzlü kişileri anlatır." },
+      { proverb: "Hamala semeri yük olmaz", meaning: "Kişinin kendi işi ve sorumluluğu, ona ağır gelmez; o işin bir parçası olmuştur." },
+      { proverb: "Hamama giren terler", meaning: "Zor bir işe girişen kişi, o işin getireceği sıkıntılara ve zahmetlere katlanmak zorundadır." },
+      { proverb: "Hangi gün vardır akşam olmadık", meaning: "Her güzel durumun bir sonu olduğu gibi, her sıkıntılı günün de bir bitişi vardır." },
+      { proverb: "Hanım kırarsa kaza, halayık kırarsa ceza", meaning: "Güçlülerin hataları görmezden gelinirken, zayıfların en küçük hatası cezalandırılır." },
+      { proverb: "Haramın temeli olmaz", meaning: "Haksız kazançla elde edilen varlık kalıcı olmaz, çabuk dağılır." },
+      { proverb: "Harman döven öküzün ağzı bağlanmaz", meaning: "Bir işte emeği olan kişinin, o işin kazancından yararlanmasına engel olunmamalıdır." },
+      { proverb: "Harman yel ile, düğün el ile", meaning: "Her işin kendine has bir gerçekleşme şartı vardır; işler destek ve uygun koşullarla yürür." },
+      { proverb: "Hasta olmayan, sağlığın kadrini bilmez", meaning: "İnsan elindeki nimetlerin değerini ancak onları kaybettiğinde anlar." },
+      { proverb: "Hatasız kul olmaz", meaning: "Her insan hata yapabilir, kusursuzluk sadece yaratıcıya mahsustur." },
+      { proverb: "Hatır için çiğ tavuk yenir", meaning: "Çok sevilen birinin hatırı için en zor ve istenmeyen işler bile yapılabilir." },
+      { proverb: "Havlayan köpek ısırmaz", meaning: "Sürekli tehditler savuran ve gürültü çıkaran kişiler, genellikle eyleme geçmezler." },
+      { proverb: "Haydan gelen huya gider", meaning: "Emek sarf etmeden, kolay yoldan gelen kazanç aynı hızla ve gereksiz yere harcanıp gider." },
+      { proverb: "Hazıra dağ dayanmaz", meaning: "Sürekli tüketen ama üretmeyen kişi, ne kadar birikimi olsa da bitirir." },
+      { proverb: "Hazıra dağlar dayanmaz", meaning: "Çalışmadan, sürekli eldeki birikimi harcamak en büyük servetleri bile bitirir." },
+      { proverb: "Hekim kim, başına gelen", meaning: "Bir derdin çaresini en iyi o derdi bizzat yaşamış ve tecrübe etmiş olan bilir." },
+      { proverb: "Her ağacın meyvesi olmaz", meaning: "Dışarıdan bakıldığında aynı görünen her işten veya her insandan verim alınamaz." },
+      { proverb: "Her ağaç kökünden kurur", meaning: "Bir düzenin bozulması her zaman temelinden, içindeki özden başlar." },
+      { proverb: "Her düşüş bir öğreniş", meaning: "Hatalar ve başarısızlıklar, insan için aslında büyük birer tecrübe kaynağıdır." },
+      { proverb: "Her horoz kendi çöplüğünde öter", meaning: "Herkes kendi hakim olduğu alanda veya evinde daha etkili ve söz sahibidir." },
+      { proverb: "Her inişin bir yokuşu vardır", meaning: "Hayattaki kolaylıkların bir zorluğu, her zorluğun da bir kolaylığı vardır." },
+      { proverb: "Her işin başı sağlık", meaning: "Dünyadaki her şeyden önce insanın sağlıklı olması gerekir; sağlık yoksa hiçbir şeyin tadı olmaz." },
+      { proverb: "Her koyun kendi bacağından asılır", meaning: "Herkes kendi yaptığı hatanın veya işin sorumluluğunu kendisi taşır." },
+      { proverb: "Her sakallıyı baban mı sanırsın?", meaning: "Dış görünüşe bakarak herkesi aynı sanmamalı, insanları tanımadan yargılamamalıdır." },
+      { proverb: "Her yiğidin bir yoğurt yiyişi vardır", meaning: "Herkesin kendine has bir iş yapma tarzı ve yöntemi vardır." },
+      { proverb: "Her şeyin vakti var, horoz bile vaktinde öter", meaning: "Sabırsızlanmamalı, her olayın gerçekleşmesi için uygun zaman beklenmelidir." },
+      { proverb: "Herkes ektiğini biçer", meaning: "İnsan çevresine ne verirse, karşılığında onu bulur." },
+      { proverb: "Hile ile iş gören mihnet ile can verir", meaning: "Dürüst olmayan yollarla iş yapanların sonu mutlaka sıkıntılı ve kötü olur." },
+      { proverb: "Huylu huyundan vazgeçmez", meaning: "İnsanın karakterine yerleşmiş alışkanlıkları değiştirmek çok zordur." },
+      { proverb: "Hızlı giden atın boku seyrek düşer", meaning: "Çok hızlı ve plansız iş yapanların hataları daha sonra ve toplu halde ortaya çıkar." },
+      { proverb: "Irak yerin haberini kervan getirir", meaning: "Uzakta olan olayların bilgisi ancak bir aracı veya zamanla ulaşır." },
+      { proverb: "Irmak kenarına çeşme yapılmaz", meaning: "Zaten bol olan bir şeyin yanına aynısından bir tane daha yapmak israftır." },
+      { proverb: "Irmaktan geçerken at değiştirilmez", meaning: "Tehlikeli ve kritik bir işin ortasındayken yöntem veya ekip değiştirilmemelidir." },
+      { proverb: "Isırgan ocağında biter", meaning: "Bir kişi yetiştiği çevrenin ve ailesinin özelliklerini taşır." },
+      { proverb: "Isıramadığın eli öp başına koy", meaning: "Gücünün yetmediği kişiye karşı direnip zarar görmek yerine, saygı gösterip uzlaşmalısın." },
+      { proverb: "Isıracak it dişini göstermez", meaning: "Gerçekten zarar verecek olan kişi bunu önceden belli etmez, sinsice yaklaşır." },
+      { proverb: "Isıracak köpek dişini göstermez", meaning: "Gerçekten zarar verecek olan kişi bunu önceden belli etmez." },
+      { proverb: "Islanmışın yağmurdan korkusu olmaz", meaning: "Zaten en kötü duruma düşmüş olan kişi, yeni zorluklardan çekinmez." },
+      { proverb: "Işığını akşamdan önce yakan, sabah çırasına yağ bulamaz", meaning: "Kaynaklarını zamansız ve savurganca harcayan, asıl lazım olduğunda mahrum kalır." },
+      { proverb: "İğneyi evvel kendine batır, sonra çuvaldızı başkasına", meaning: "Başkasına yapacağın sert bir eleştiriden önce, kendine küçük bir eleştiri getirip durumu tartmalısın." },
+      { proverb: "İğneyi kendine, çuvaldızı başkasına batır", meaning: "Başkasına yapacağın kötülüğün daha küçüğünün kendine yapıldığını düşünerek hareket et." },
+      { proverb: "İiki cambaz bir ipte oynamaz", meaning: "Aynı kurnazlıkta olan iki kişi birbirini kandıramaz veya aynı işte barınamaz." },
+      { proverb: "İiki testi tokuşturulunca biri elbet kırılır", meaning: "İki sert mizaçlı veya iddialı kişi çatışırsa, mutlaka biri zarar görür." },
+      { proverb: "İit ite buyurur, it de kuyruğuna", meaning: "Sorumluluktan kaçanlar işi sürekli altındakine devreder, sonunda iş yapılmaz." },
+      { proverb: "İiyilik eden iyilik bulur", meaning: "Çevresine hayırlı davranan kişi, gün gelir kendisi de hayırla karşılaşır." },
+      { proverb: "İişleyen demir pas tutmaz", meaning: "Sürekli çalışan ve hareket halinde olan kişi yeteneklerini korur ve zinde kalır." },
+      { proverb: "İiyilik yap denize at, balık bilmezse Halik bilir", meaning: "İyiliği karşılık beklemeden, sadece doğru olduğu için yapmalısın." },
+      { proverb: "Kabahat da gizli olmalı, ibadet de", meaning: "Yapılan hatalar gibi, yapılan iyilikler ve dini görevler de gösterişten uzak tutulmalıdır." },
+      { proverb: "Kabahat ölende değil, öldürendedir", meaning: "Bir olayda asıl suçlu, zarara yol açan kişidir; mağdur olan suçlanamaz." },
+      { proverb: "Kabahat samur kürk olsa kimse sırtına almaz", meaning: "Kimse suçlu olduğunu kabul etmek istemez, hatayı hep başkasına atar." },
+      { proverb: "Kabiliyetli çırak ustayı geçer", meaning: "Yetenekli ve azimli olan kişi, kendisini eğiten kişiden daha ileri seviyeye ulaşabilir." },
+      { proverb: "Kabul olunmayacak duaya amin denmez", meaning: "Gerçekleşmesi imkansız veya hayırsız olan bir iş için boşuna çaba harcanmaz." },
+      { proverb: "Kaçan balık büyük olur", meaning: "Elden kaçırılan fırsatlar her zaman olduğundan daha değerli görünür." },
+      { proverb: "Kader olmayınca kadir bilinmez", meaning: "Şansın yardım etmezse, ne kadar değerli olursan ol kıymetin anlaşılmaz." },
+      { proverb: "Kadı anlatana göre fetva verir", meaning: "Bir karar verici, olayı kendisine anlatılan bilgilere ve kanıtlara göre değerlendirir." },
+      { proverb: "Kadı ekmeğini karınca yemez", meaning: "Devlet malı veya yetkili kişilerin hakkı çok sıkı korunur, ona zarar vermek zordur." },
+      { proverb: "Kadın kocasını isterse vezir, isterse rezil eder", meaning: "Eşlerin birbirine olan desteği veya kösteği, hayatın gidişatını tamamen değiştirir." },
+      { proverb: "Kadının fendi erkeği yendi", meaning: "Kadınların zekası ve pratik çözümleri en zor durumlarda bile galip gelir." },
+      { proverb: "Kalabalık yerin sorunu çok olur", meaning: "Gereğinden fazla karmaşık ve kalabalık ortamlarda düzen bozulur." },
+      { proverb: "Kalaylı bakır küflenmez", meaning: "Dürüst ve temiz karakterli insanlara kötü söz veya iftira yapışmaz." },
+      { proverb: "Kalbin yolu mideden geçer", meaning: "İnsanları mutlu etmenin ve sevgi kazanmanın yollarından biri de onlara güzel ikramlarda bulunmaktır." },
+      { proverb: "Kalem kılıçtan keskindir", meaning: "Bilgi, yazı ve fikirler; kaba kuvvetten çok daha etkili ve kalıcıdır." },
+      { proverb: "Kalkacağın yere oturma", meaning: "İleride utanacağın veya seni zorla kaldıracakları bir makama/yere talip olma." },
+      { proverb: "Kalın incelene kadar ince üzülür", meaning: "Zengin veya güçlü olanın sarsıldığı bir durumda, yoksul veya zayıf olan çoktan yok olur." },
+      { proverb: "Kalıp kıyafetle adam adam olmaz", meaning: "İnsanlık dış görünüşle değil, karakter ve bilgiyle ölçülür." },
+      { proverb: "Kan kus, kızılcık şerbeti içtim de", meaning: "İçinde büyük acılar olsa da dışarıya karşı güçlü ve vakur durmalısın." },
+      { proverb: "Kan, kanla yunmaz", meaning: "Kötülüğe kötülükle karşılık vermek sadece nefreti artırır, sorunu çözmez." },
+      { proverb: "Kanaat gibi devlet olmaz", meaning: "Eldekiyle yetinmeyi bilmek ve huzurlu olmak en büyük zenginliktir." },
+      { proverb: "Kapıyı kırarsan odun çok olur", meaning: "Bir şeyi tahrip ederek elde edilen kazanç, aslında büyük bir kayıptır." },
+      { proverb: "Kar erir, gerçekler ayaza çıkar", meaning: "Saklanan kötülükler veya hatalar zamanı gelince mutlaka gün yüzüne çıkar." },
+      { proverb: "Kara gün kararıp kalmaz", meaning: "Kötü günler ve sıkıntılar sonsuza kadar sürmez, mutlaka bir çıkış yolu bulunur." },
+      { proverb: "Kara haber tez duyulur", meaning: "Kötü ve üzücü olaylar toplum içinde çok hızlı yayılır." },
+      { proverb: "Karaya sabun, deliye öğüt neylesin", meaning: "Özünde bozuk olan bir şeyi düzeltmek veya anlamayana laf anlatmak imkansızdır." },
+      { proverb: "Kardeş kardeşin ne öldüğünü ister; ne onduğunu", meaning: "İnsanlar arasındaki rekabet bazen çok yakınlar arasında bile karmaşık hislere yol açabilir." },
+      { proverb: "Karga kekliği taklit edeyim derken kendi yürüyüşünü şaşırmış", meaning: "Başkasına özenip onu taklit eden kişi, kendi benliğini ve özelliklerini de kaybeder." },
+      { proverb: "Karga mandayı babası hayrına bitlemez", meaning: "Hiç kimse karşılıksız ve çıkarı olmadan başkasına yardım etmez." },
+      { proverb: "Karga yavrusuna bakmış, benim ak pak evladım demiş", meaning: "Her anne baba için kendi çocuğu dünyanın en güzeli ve en kusursuzudur." },
+      { proverb: "Karın tok it gölgede yatar", meaning: "İhtiyaçları karşılanan ve rahatı yerinde olan kişi artık çalışmak için çaba göstermez." },
+      { proverb: "Karınca kanatlanınca serçe oldum sanır", meaning: "Aniden yükselen veya imkan bulan kişi, haddini aşan hayallere kapılabilir." },
+      { proverb: "Karıncadan ibret al, yazdan kışı karşılar", meaning: "Gelecekteki zor günler için şimdiden hazırlık yapmalı ve çalışmalısın." },
+      { proverb: "Karpuz kabuğunu görmeden denize girme", meaning: "Bir işe başlamak için o işin tam zamanının gelmesini beklemelisin." },
+      { proverb: "Karpuz kesmekle hararet sönmez", meaning: "Geçici ve küçük çözümler, büyük sorunları ortadan kaldırmaz." },
+      { proverb: "Kartala bir ok değmiş, yine kendi yeleğinden", meaning: "İnsana en büyük zarar bazen en yakınlarından veya kendi hatalarından gelir." },
+      { proverb: "Kasap yağı bol bulunca her yerini yağlar", meaning: "Elinde imkan olan kişi, bu imkanı bazen gereksiz ve aşırı şekilde harcar." },
+      { proverb: "Katıra baban kim? demişler, at dayım olur demiş", meaning: "Kusurlu olanlar, bu kusurlarını gizlemek için soylu akrabalarıyla övünürler." },
+      { proverb: "Katranı kaynatsan olmaz ki şeker, cinsini sevdiğim cinsine çeker", meaning: "Kötü asıllı birini ne kadar eğitsen de özündeki karakter değişmez." },
+      { proverb: "Kavak uzaya uzaya göğe yetmez", meaning: "Her yükselişin bir sınırı vardır, hiç kimse sonsuza kadar büyüyemez." },
+      { proverb: "Kavgada kılıç ödünç verilmez", meaning: "En kritik anlarda, sana lazım olan temel araçları başkasına kaptırmamalısın." },
+      { proverb: "Kaymağı seven mandayı yanında taşır", meaning: "Büyük nimetlerden yararlanmak isteyen, o nimetin külfetine ve zahmetine katlanmalıdır." },
+      { proverb: "Kaynayan kazan kapak tutmaz", meaning: "İçten içe büyüyen büyük tepkiler veya olaylar artık gizlenemez hale gelir." },
+      { proverb: "Kaz gelen yerden tavuk esirgenmez", meaning: "Büyük bir kazanç beklenen yerden küçük harcamalar yapmaktan kaçınılmamalıdır." },
+      { proverb: "Kazan kazana kara demiş", meaning: "Kendisinin de kusuru olan birinin başkasını aynı kusurla suçlaması komiktir." },
+      { proverb: "Kazanmayanın kazanı kaynamaz", meaning: "Çalışıp emek vermeyen kişinin evinde huzur ve rızık olmaz." },
+      { proverb: "Kazma elin kuyusunu, kazarlar kuyunu", meaning: "Başkasına kötülük planlayan, sonunda o kötülüğün kurbanı olur." },
+      { proverb: "Kedi uzanamadığı ciğere pis der", meaning: "Elde edemediği bir şeyi küçümseyerek kendini rahatlatmaya çalışanları anlatır." },
+      { proverb: "Kedinin gideceği samanlığa kadar", meaning: "Düzenbazın veya kaçanın gidebileceği yer bellidir, elbet yakalanır." },
+      { proverb: "Kedinin kanadı olsaydı serçenin adı kalmazdı", meaning: "Zalimlerin eline büyük güç geçseydi, zayıfların yaşama şansı kalmazdı." },
+      { proverb: "Kefenin cebi yok", meaning: "Dünya malı dünyada kalır, öldüğünde yanında hiçbir maddi varlık götüremezsin." },
+      { proverb: "Kel ölür sırma saçlı olur, kör ölür badem gözlü olur", meaning: "Değeri yaşarken bilinmeyenler, öldükten sonra aşırı derecede övülür." },
+      { proverb: "Kelin ilacı olsa başına sürer", meaning: "Kendi sorununu çözemeyen birinden başkasına derman olması beklenemez." },
+      { proverb: "Kelle sağ olsun da külah bulunur", meaning: "Önemli olan hayatta ve sağlıklı kalmaktır, diğer eksikler zamanla giderilir." },
+      { proverb: "Kem söz, kalp akça sahibinindir", meaning: "Kötü söz ve sahte davranışlar sadece onu yapan kişiyi küçük düşürür." },
+      { proverb: "Kendi düşen ağlamaz", meaning: "Kendi hatasıyla zarara uğrayan kişinin şikayet etmeye hakkı yoktur." },
+      { proverb: "Keçiye can kaygısı, kasaba et kaygısı", meaning: "Birinin felaketi, bir başkası için sadece kazanç veya iş olarak görülebilir." },
+      { proverb: "Keskin sirke kabına zarar", meaning: "Çok öfkeli ve sert mizaçlı kişi en çok kendisine ve çevresine zarar verir." },
+      { proverb: "Keskin sirke küpüne zarar", meaning: "Öfkeli kişi en çok kendine ve kendi çevresine zarar verir." },
+      { proverb: "Kimse ayranım ekşi demez", meaning: "Herkes kendi yaptığı işi veya malını kusursuz gösterir." },
+      { proverb: "Kimsenin ahı kimsede kalmaz", meaning: "Yapılan haksızlıklar er ya da geç yapanın karşısına çıkar." },
+      { proverb: "Kişi kendinden bilir işi", meaning: "İnsan başkalarının davranışlarını kendi niyetine ve karakterine göre yorumlar." },
+      { proverb: "Komşu komşunun külüne muhtaçtır", meaning: "İnsanlar en küçük meselede bile birbirlerine ihtiyaç duyabilirler." },
+      { proverb: "Körle yatan şaşı kalkar", meaning: "Kötü arkadaşlıklar insanı kötü alışkanlıklara sürükler." },
+      { proverb: "Laf lafı açar", meaning: "Bir konu üzerinde konuşulurken, söz sırasıyla başka başka konuların konuşulmasına yol açar." },
+      { proverb: "Laf torbaya girmez", meaning: "Ağızdan çıkan bir söz artık gizlenemez, herkes tarafından duyulur." },
+      { proverb: "Lafla peynir gemisi yürümez", meaning: "Sadece konuşarak, çalışmadan hiçbir iş başarılamaz." },
+      { proverb: "Lafla pilav pişerse deniz kadar yağı benden", meaning: "Boş konuşarak iş halledilseydi, herkes en büyük yardımı yapıyormuş gibi görünürdü." },
+      { proverb: "Latife latif gerek", meaning: "Şaka dediğin zarif ve kırıcı olmayan bir şekilde yapılmalıdır." },
+      { proverb: "Leyleği kuştan mı sayarsın, yazın gelir, kışın gider", meaning: "Sorumluluk almayan, zoru görünce kaçan kişilere güvenilmez." },
+      { proverb: "Leyleğin ömrü laklak ile geçer", meaning: "Boş işlerle uğraşan ve sürekli dedikodu yapanların elinde somut bir iş kalmaz." },
+      { proverb: "Lokma çiğnemeden yutulmaz", meaning: "En kolay işi başarmak için bile mutlaka bir miktar emek sarf etmek gerekir." },
+      { proverb: "Lokma karın doyurmaz, şefkat artırır", meaning: "Verilen bir hediyenin değeri büyüklüğünde değil, sağladığı gönül bağındadır." },
+      { proverb: "Mahkeme kadıya mülk değil", meaning: "Hiçbir makam ve mevki kişiye sonsuza kadar ait değildir, geçicidir." },
+      { proverb: "Mal adama hem dost, hem düşmandır", meaning: "Varlık insanı rahat ettirir ama aynı zamanda kıskançlık ve bela da çekebilir." },
+      { proverb: "Mal canı kazanmaz, can malı kazanır", meaning: "Asıl olan insandır; çalışarak mal mülk her zaman edinilebilir." },
+      { proverb: "Mal malamatı örter", meaning: "Zenginlik, kişinin bazı kusurlarının veya eksiklerinin görünmesini engeller." },
+      { proverb: "Malın iyisi boğazdan geçer", meaning: "En iyi yatırım ve harcama, insanın sağlığı ve beslenmesi için yaptığıdır." },
+      { proverb: "Malını yemesini bilmeyen zengin her gün züğürttür", meaning: "Varlığı olduğu halde harcamayıp sıkıntı çekenin yoksuldan farkı yoktur." },
+      { proverb: "Mart kapıdan baktırır, kazma kürek yaktırır", meaning: "Mart ayının soğuğu aldatıcıdır, kış hazırlığını bitirmemek gerekir." },
+      { proverb: "Mart yağar, nisan övünür; nisan yağar, insan övünür", meaning: "Bahar yağmurlarının doğa ve insanlık için büyük bir sevinç kaynağı olduğunu anlatır." },
+      { proverb: "Maşa varken elini ateşe sokma", meaning: "Bir işi kolayca halledecek araç varken kendini tehlikeye atma." },
+      { proverb: "Mayasız yoğurt tutmaz", meaning: "Bir işin gerçekleşmesi için temel bir dayanak ve başlangıç noktası şarttır." },
+      { proverb: "Mazlumun ahı, indirir şahı", meaning: "Zulüm görenin bedduası en güçlü kişileri bile koltuğundan edebilir." },
+      { proverb: "Meramın elinden bir şey kurtulmaz", meaning: "İsteyen ve azmeden kişi her türlü zorluğu aşar." },
+      { proverb: "Merdiven ayak ayak çıkılır", meaning: "Başarıya ve hedeflere kademe kademe, sabırla ulaşılır." },
+      { proverb: "Merhametten maraz doğar", meaning: "Gereksiz ve aşırı acıma duygusu bazen kişinin başına iş açabilir." },
+      { proverb: "Meyve veren ağaç taşlanır", meaning: "Başarılı ve faydalı olan insanlar kıskanılır ve eleştirilir." },
+      { proverb: "Mezar taşı ile övünülmez", meaning: "Kişi kendi başarılarıyla değil, atalarının geçmişiyle üstünlük taslamamalıdır." },
+      { proverb: "Misafir kısmeti ile gelir", meaning: "Konuk gelen eve bereketiyle gelir, ev sahibine yük olmaz." },
+      { proverb: "Misafir umduğunu değil bulduğunu yer", meaning: "Konuk olan kişi ev sahibinin imkanlarına razı olmalıdır." },
+      { proverb: "Misafir üç gün misafirdir", meaning: "Ziyaretler dozunda tutulmalı, kimseye fazla yük olunmamalıdır." },
+      { proverb: "Mum dibine ışık vermez", meaning: "Bilgili kişiler bazen yakın çevrelerine veya kendilerine faydalı olamazlar." },
+      { proverb: "Mühür kimdeyse Süleyman odur", meaning: "Yetki kimin elindeyse güç de ondadır." },
+      { proverb: "Mühür kimde ise Süleyman odur", meaning: "Yetki kimin elindeyse güç ve söz hakkı da ondadır." },
+      { proverb: "Mızrak çuvala sığmaz", meaning: "Çok açık ve büyük bir gerçek ne kadar saklanmaya çalışılsa da gizlenemez." },
+      { proverb: "Minare ne kadar yüksek olursa olsun, hoca bildiğini okur", meaning: "Şartlar ne olursa olsun, yetkili kişi kendi bildiği yöntemi uygular." },
+      { proverb: "Minareyi çalan kılıfını hazırlar", meaning: "Büyük bir suç işleyen, onu gizlemek için her türlü önlemi önceden alır." },
+      { proverb: "Namaza meyli olmayanın ezanda kulağı olmaz", meaning: "Bir işi yapmaya niyeti olmayın o işle ilgili hazırlıkları da duymaz, görmez." },
+      { proverb: "Nasihat isteyen tembele iş bulursun", meaning: "Çalışmak istemeyen kişi, iş yerine sadece akıl almayı tercih eder." },
+      { proverb: "Ne doğrarsan aşına, o çıkar karşına", meaning: "Bugün ne yatırım yaparsan ve nasıl davranırsan, gelecekte de onu bulursun." },
+      { proverb: "Ne ekersen onu biçersin", meaning: "İnsanlara nasıl davranırsan, onlardan da öyle karşılık görürsün." },
+      { proverb: "Ne idik, ne olduk", meaning: "İnsanın geçmişteki durumuyla şimdiki durumu arasındaki büyük değişimi anlatır." },
+      { proverb: "Ne karanlıkta yat, ne kara düş gör", meaning: "Tehlikeli işlere girme ki sonunda huzursuz olup korkmayasın." },
+      { proverb: "Ne kadar ekmek, o kadar köfte", meaning: "Ne kadar emek ve para harcarsan, o kadar karşılık alırsın." },
+      { proverb: "Ne oldum dememeli, ne olacağım demeli", meaning: "Kişi bugünkü durumuna güvenip şımarmamalı, gelecekte ne olacağı belli olmaz." },
+      { proverb: "Ne verirsen elinle, o gider seninle", meaning: "Dünyada yaptığın iyilikler ve yardımlar, senin asıl kazancındır." },
+      { proverb: "Ne yavuz ol asıl, ne yavaş ol basıl", meaning: "Ne çok sert olup tepki çek, ne de çok uysal olup kendini ezdir; dengeli ol." },
+      { proverb: "Nefesin elverirse borazancı başı ol", meaning: "Kapasitenin yettiği ve en iyi olduğun işin zirvesine oyna." },
+      { proverb: "Nerde birlik, orda dirlik", meaning: "İnsanlar arasında dayanışma ve uyum varsa orada huzur ve güç olur." },
+      { proverb: "Nerde hareket, orda bereket", meaning: "Çalışmanın ve canlılığın olduğu yerde kazanç ve bolluk olur." },
+      { proverb: "Neren ağrırsa canın orda", meaning: "İnsan en çok sıkıntı çektiği veya acı duyduğu konuya odaklanır." },
+      { proverb: "Nereye gitsen okka dört yüz dirhem", meaning: "Gerçekler ve temel kurallar dünyanın her yerinde aynıdır, değişmez." },
+      { proverb: "Nikahta keramet vardır", meaning: "Evliliğin beraberinde hayır ve bereket getireceğine inanılır." },
+      { proverb: "Nisan yağar sap olur, mayıs yağar çeç olur", meaning: "Bahar yağmurlarının doğa ve insanlık için büyük bir sevinç kaynağı olduğunu anlatır." },
+      { proverb: "Niyet hayır, akıbet hayır", meaning: "Bir işe iyi niyetle başlarsan sonu da mutlaka iyi biter." },
+      { proverb: "Niyetsiz hacı ya Bağdat'tan döner ya Arafat'tan", meaning: "Amacı ve planı olmayan kişi yolun yarısında pes eder." },
+      { proverb: "Od yok ocak yok", meaning: "Elde avuçta hiçbir imkanın, sığınacak bir yerin olmadığını belirtir." },
+      { proverb: "Oduncunun gözü ormanda", meaning: "Herkes kendi işine ve çıkarına olan yere odaklanır." },
+      { proverb: "Oğlan babasından öğrenir yazı yazmayı, kız anasından öğrenir sokak gezmeyi", meaning: "Çocuklar hayatı ve alışkanlıkları öncelikle anne ve babalarından görerek öğrenir." },
+      { proverb: "Oğlum sen doğru dur, eğri belasını bulur", meaning: "Sen dürüstlüğünden vazgeçme, kötü niyetliler zaten cezasını çeker." },
+      { proverb: "Olacakla öleceğe çare bulunmaz", meaning: "Kaderde olan ve kaçınılmaz olayların önüne geçmek imkansızdır." },
+      { proverb: "Olan dört bağlar, olmayan dert bağlar", meaning: "İmkanı olan rahat eder, yoksul olan ise sürekli sıkıntı içindedir." },
+      { proverb: "Olgaç oğlak davranışından belli olur", meaning: "Birinin gelecekte ne olacağı küçük yaşlardaki hareketlerinden anlaşılır." },
+      { proverb: "Olmaz olmaz deme, olmaz olmaz", meaning: "Hayatta her şey mümkündür, imkansız görünen şeyler bile gerçekleşebilir." },
+      { proverb: "Olsa ile bulsayı ekmişler, yel ile yuf bitmiş", meaning: "Sadece hayallerle ve keşkelerle bir yere varılamaz, icraat gerekir." },
+      { proverb: "Olursan kazık olma, tokmak ol", meaning: "Hayatta ezilen değil, etkili olan ve iş bitiren taraf olmaya çalış." },
+      { proverb: "On ceviz alsan ikisi çürük çıkar", meaning: "Her toplulukta veya her işte mutlaka bazı kusurlar bulunabilir." },
+      { proverb: "On para on arslanın ağzında", meaning: "Para kazanmanın ve geçinmenin çok zor olduğu dönemleri anlatır." },
+      { proverb: "Onmadık hacıyı deve üstünde yılan sokar", meaning: "Talihsizlik bir kez başladı mı, en güvenli yerde bile insanı bulur." },
+      { proverb: "Onmadık yılın yağmuru harman vakti yağar", meaning: "İşlerin ters gittiği zamanlarda, her şey en yanlış vakitte gerçekleşir." },
+      { proverb: "Orman olur da domuz olmaz mı?", meaning: "Bir toplulukta her türlü karakterde, iyi veya kötü insanın bulunması doğaldır." },
+      { proverb: "Ot kökü üstünde biter", meaning: "Herkes kendi aslına ve soyuna uygun özellikler gösterir." },
+      { proverb: "Otu çek, köküne bak", meaning: "Birini tanımak istiyorsan ailesine ve geçmişine bakmalısın." },
+      { proverb: "Otuz iki dişten çıkan, otuz iki mahalleye yayılır", meaning: "Ağızdan çıkan bir sır, çok kısa sürede herkes tarafından duyulur." },
+      { proverb: "Oynamasını bilmeyen kız yerim dar demiş", meaning: "Beceriksiz kişi, işi yapamayınca suçu dış şartlara ve bahanelere atar." },
+      { proverb: "Oynaşına inanan avrat ersiz kalır", meaning: "Güvenilir olmayan kişilere bel bağlayanlar sonunda yalnız kalırlar." },
+      { proverb: "Ödünç güle güle gelir, ağlaya ağlaya gider", meaning: "Borç alırken sevinilir ama ödeme vakti geldiğinde büyük sıkıntı çekilir." },
+      { proverb: "Öfke baldan tatlıdır", meaning: "İnsan öfkelendiğinde bağırıp çağırmaktan bir tür rahatlama ve zevk duyar." },
+      { proverb: "Öfke ile kalkan zararla oturur", meaning: "Öfkesine kapılarak iş yapan kişi sonunda mutlaka pişman olacağı bir zarara uğrar." },
+      { proverb: "Öfkede akıl olmaz", meaning: "İnsan çok sinirlendiğinde mantıklı düşünme yeteneğini kaybeder." },
+      { proverb: "Öfkeyle kalkan zararla oturur", meaning: "Öfkesine yenik düşenler sonunda mutlaka pişman olur." },
+      { proverb: "Öksüz hırsızlığa çıkarsa ay ilk akşamdan doğar", meaning: "Şanssız insanın yaptığı gizli işler hemen ortaya çıkar, talihsizlik peşini bırakmaz." },
+      { proverb: "Öksüz kuzu öveç olmaz", meaning: "Dayanağı ve koruyucusu olmayan küçük işler büyük başarılara kolay ulaşamaz." },
+      { proverb: "Öksüz neden güler? Yanılır da güler", meaning: "Hayatı hep zorlukla geçen birinin mutlu olması şaşırtıcı bir durumdur." },
+      { proverb: "Öksüz oğlan göbeğini kendi keser", meaning: "Kimsesi olmayan kişi, kendi işini kendi başarmak zorundadır." },
+      { proverb: "Öksüz oynaşa çıkmış, ay akşamdan doğmuş", meaning: "Talihsiz kişinin gizli kalmasını istediği şeyler hemen herkesçe duyulur." },
+      { proverb: "Öksüzün karnına vurmuşlar arkam! demiş", meaning: "Çaresiz ve dayanağı olmayan kişi, en küçük darbede bile yalnızlığını hatırlar." },
+      { proverb: "Öküz tekini bulmadan çifte yürümez", meaning: "Büyük işler için birbirine uyumlu ortaklar veya parçalar gereklidir." },
+      { proverb: "Öküz öküzün boynuzunda çamur görmezse korkmaz", meaning: "Kişi rakibinin kusurunu veya zayıf noktasını görmedikçe ondan çekinmez." },
+      { proverb: "Öküz öldü, ortaklık bozuldu", meaning: "Ortaklığı sağlayan temel sebep ortadan kalkınca birliktelik de sona erer." },
+      { proverb: "Öküze boynuzu yük değil", meaning: "Kişiye kendi işi, sorumluluğu veya ailesi ağır gelmez." },
+      { proverb: "Ölmek var, dönmek yok", meaning: "Bir işe baş koyulduğunda ne pahasına olursa olsun geri adım atılmayacağını belirtir." },
+      { proverb: "Ölmüş koyun kurttan korkmaz", meaning: "Her şeyini kaybetmiş olanın kaybedecek bir şeyi kalmadığı için kimseden korkusu olmaz." },
+      { proverb: "Ölü aşı neylesin, türbe taşı neylesin", meaning: "İnsan öldükten sonra ona yapılan maddi törenlerin kendisine bir faydası yoktur." },
+      { proverb: "Ölüm dirim bizim için", meaning: "Hayattaki iyi ve kötü her durum, her türlü son insanlar içindir." },
+      { proverb: "Ölüm hak, miras helal", meaning: "Ölüm kaçınılmazdır, geride kalanların haklarını alması ise doğaldır." },
+      { proverb: "Ölüm ile öç alınmaz", meaning: "Ölmüş birine karşı düşmanlık beslemek veya ondan intikam almaya çalışmak anlamsızdır." },
+      { proverb: "Ölüm var, dirim var", meaning: "Hayatın her türlü sürprize açık olduğunu ve her sonun bir başlangıcı olduğunu unutmamalıdır." },
+      { proverb: "Ölüm yüz aklığı", meaning: "Şerefiyle ölmek, utanç içinde yaşamaktan çok daha iyidir." },
+      { proverb: "Ölümden öte köy yoktur", meaning: "En kötü sonuç ölümdür, ondan daha ağır bir ceza veya durum bulunamaz." },
+      { proverb: "Ölüme giden gelmiş, paraya giden gelmemiş", meaning: "Para hırsı insanı sevdiklerinden ve evinden çok daha uzaklara koparabilir." },
+      { proverb: "Ölümü gören hastalığa razı olur", meaning: "Çok daha büyük bir felaketle karşılaşan kişi, elindeki küçük sıkıntılara şükreder." },
+      { proverb: "Ölürse yer beğensin, kalırsa el beğensin", meaning: "Kişinin her durumda tertemiz ve takdir edilen biri olması gerektiğini anlatır." },
+      { proverb: "Ölüsü olan bir gün ağlar, delisi olan her gün ağlar", meaning: "Sürekli sorun çıkaran biriyle yaşamak, bir kaybın acısından daha zordur." },
+      { proverb: "Ölüyü çok yıkarsan rahatsız olur", meaning: "Bir işi gereğinden fazla kurcalamak veya üstüne düşmek işi bozar." },
+      { proverb: "Ölüyü örte koyarlar, deliğe dürte koyarlar", meaning: "Her şeyin bir sonu vardır ve sonunda herkes aslına döner." },
+      { proverb: "Ön tekerlek nereye giderse arka tekerlek de oraya gider", meaning: "Büyükler ne yaparsa küçükler de onları örnek alır ve öyle davranır." },
+      { proverb: "Önce düşün, sonra söyle", meaning: "Konuşmadan önce kelimelerini tart ki sonradan pişman olma." },
+      { proverb: "Önce iğneyi kendine batır, sonra çuvaldızı ele", meaning: "Başkalarını eleştirmeden önce kendi hatalarına bakmalısın." },
+      { proverb: "Önceki çarığı, sonraki sarığı", meaning: "Geçmişteki zorluklar, gelecekteki saygınlığın ve refahın temelidir." },
+      { proverb: "Öpülecek el ısırılmaz", meaning: "Saygı gösterilmesi gereken ve sana iyiliği dokunan kişilere nankörlük yapılmaz." },
+      { proverb: "Örtük pazar ara bozar", meaning: "Gizli kapaklı yapılan işler ve pazarlıklar sonunda güveni sarsar." },
+      { proverb: "Ötleğenin baylığı böğürtlenin vakti geçinceye kadardır", meaning: "Bazı zenginlikler ve imkanlar sadece belli bir dönem için geçerlidir, geçicidir." },
+      { proverb: "Padişah yasağı üç gün sürer", meaning: "Sıkı kurallar ve baskılar genellikle çok uzun ömürlü olmaz." },
+      { proverb: "Padişahın bile arkasından kılıç sallarlar", meaning: "En güçlü insanın bile gıyabında konuşanlar ve ona düşmanlık besleyenler olur." },
+      { proverb: "Papaz her gün pilav yemez", meaning: "Fırsatlar veya güzel durumlar her zaman sürekli olmaz, hazırlıklı olmalı." },
+      { proverb: "Para dediğin el kiri", meaning: "Maddi varlıklar geçicidir, onlara çok fazla değer yüklememek gerekir." },
+      { proverb: "Para ile imanın kimde olduğu bilinmez", meaning: "İnsanların iç dünyasını ve gerçek niyetini dışarıdan bakarak anlayamazsın." },
+      { proverb: "Para parayı çeker", meaning: "Elde bir miktar sermaye varsa, yeni kazançlar elde etmek daha kolay olur." },
+      { proverb: "Paran çoksa kefil ol, işin yoksa şahit ol", meaning: "Gereksiz sorumluluk almanın risklerine karşı yapılan bir uyarıdır." },
+      { proverb: "Paranın yüzü sıcaktır", meaning: "Para, en katı kalpleri bile yumuşatabilir ve kapıları açabilir." },
+      { proverb: "Parayı veren düdüğü çalar", meaning: "Harcamayı yapan kişi, o işin nasıl olacağına da karar verir." },
+      { proverb: "Pazar ilk pazardır", meaning: "Alışverişte veya bir işte ilk karşılaşılan fırsat genellikle en iyisidir." },
+      { proverb: "Pek yaş olma sıkılırsın, pek kuru olma kırılırsın", meaning: "İnsan ilişkilerinde ne çok yumuşak ne de çok sert olmalı, dengeyi kurmalısın." },
+      { proverb: "Perşembenin gelişi çarşambadan bellidir", meaning: "Bir işin nasıl sonuçlanacağı, daha başlangıcındaki ipuçlarından anlaşılır." },
+      { proverb: "Pilavdan dönenin kaşığı kırılsın", meaning: "Bir yola baş koyan kişi, karşılaştığı zorluklar karşısında asla vazgeçmemelidir." },
+      { proverb: "Pire itte, bit yiğitte bulunur", meaning: "Herkesin kendine göre bir derdi veya beraberinde taşıdığı özellikleri vardır." },
+      { proverb: "Rahat ararsan mezarda", meaning: "Hayat sürekli mücadele ve çalışma gerektirir, tam huzur dünyada zordur." },
+      { proverb: "Rakip ölsün de ne yüzden ölürse ölsün", meaning: "Hırs gözünü bürümüş kişilerin rakiplerine karşı acımasızlığını anlatır." },
+      { proverb: "Ramazan bereketli aydır", meaning: "İyiliğin ve paylaşmanın arttığı zamanlar herkes için verimlidir." },
+      { proverb: "Ramazanda yalan söyleyenin bayramda yüzü kara olsun", meaning: "Kutsal ve önemli zamanlarda yapılan kötülüklerin cezası er geç çıkar." },
+      { proverb: "Rençper kırk yılda, tüccar kırk günde", meaning: "Üretim sabır ister, ticaret ise çok daha hızlı sonuç verebilir." },
+      { proverb: "Rüzgâr eken fırtına biçer", meaning: "Kötülük yapan, yaptığı kötülüğün çok daha fazlasıyla karşılaşır." },
+      { proverb: "Rüzgâr esmeyince yaprak oynamaz", meaning: "Hiçbir olay sebepsiz yere gerçekleşmez." },
+      { proverb: "Rüzgâra karşı tüküren, kendi yüzüne tükürür", meaning: "Güçlü birine veya genel kurallara karşı boş yere direnen kendi zarar görür." },
+      { proverb: "Rüzgârın önüne düşmeyen yorulur", meaning: "Zamanın şartlarına ve genel gidişata uymayanlar çok zorlanırlar." },
+      { proverb: "Rüşvet kapıdan girince insaf bacadan çıkar", meaning: "Paranın ve yolsuzluğun olduğu yerde adalet ve vicdan kalmaz." },
+      { proverb: "Sabah ola, hayır ola", meaning: "Bekleyelim, sabah olsun; gün doğunca her şey daha aydınlık ve hayırlı olur." },
+      { proverb: "Sabah sürçen, geceye dek sürçer", meaning: "Güne kötü veya şanssız başlayan kişinin işleri o gün boyu ters gidebilir." },
+      { proverb: "Sabahın kızıllığı akşamı kış eder; akşamın kızıllığı sabahı güz eder", meaning: "Doğadaki belirtiler, gelecek hava durumunun veya olayların habercisidir." },
+      { proverb: "Sabahtan karnını doyuran, küçükken evlenen aldanmamış", meaning: "İşlerini vaktinde ve erkenden yoluna koyanlar karlı çıkar." },
+      { proverb: "Sabanın tutağına yapışan el aç kalmaz", meaning: "Toprağı işleyen, alın teri döken ve çalışan kişi geçimini mutlaka sağlar." },
+      { proverb: "Sabreden derviş, muradına ermiş", meaning: "Beklemeyi bilen ve sabreden kişi sonunda istediği sonuca ulaşır." },
+      { proverb: "Sabreyle işine, hayır gelsin başına", meaning: "Acele etmeden, sabırla yapılan işlerin sonu hayırlı olur." },
+      { proverb: "Sabrın sonu selamettir", meaning: "Zorluklara karşı sabır gösteren kişi sonunda huzura ve başarıya kavuşur." },
+      { proverb: "Sabır acıdır, meyvesi tatlıdır", meaning: "Sabretmek çok zordur ama katlanıldığında elde edilen sonuç çok güzeldir." },
+      { proverb: "Sabırla koruk helva olur, dut yaprağı atlas", meaning: "Zaman ve emekle, en ham ve zor şeyler bile mükemmel hale gelebilir." },
+      { proverb: "Sade pirinç zerde olmaz, bal gerektir kazana; baba malı tez tükenir evlat gerek kazana", meaning: "Hazır mal çabuk biter, asıl olan üretmek ve kazanmayı bilmektir." },
+      { proverb: "Sadık dost akrabadan yeğdir", meaning: "Gerçek ve sadık bir dost, bazen insana akrabasından daha yakındır." },
+      { proverb: "Safa ile yenen cefa ile kazanılır", meaning: "Rahatça harcanan paralar büyük zorluklarla kazanılmıştır." },
+      { proverb: "Sağ baş yastık istemez", meaning: "Sağlığı yerinde olan kişinin büyük lükslere ihtiyacı olmaz, huzuru yeter." },
+      { proverb: "Sağılır ineğin buzağısı kesilmez", meaning: "Sana fayda getiren kaynağa zarar verilmemelidir." },
+      { proverb: "Sağır için iki kere kamet olmaz", meaning: "Anlamak istemeyene ne kadar anlatsan da boş, fırsat bir kere gelir." },
+      { proverb: "Sağır işitmez uydurur", meaning: "Konuya tam hakim olmayanlar, eksik bilgileri kendi kafalarına göre tamamlar." },
+      { proverb: "Sağırlar birbirini ağırlar", meaning: "Birbirini anlamayan veya ortak çıkarı olan kişiler gereksiz bir samimiyet kurarlar." },
+      { proverb: "Sağlık varlıktan yeğdir", meaning: "Dünyanın en zengin insanı olsan da sağlık her şeyden daha önemlidir." },
+      { proverb: "Sahipsiz eve it buyruk", meaning: "Denetimi olmayan yerlerde yetkisiz ve niteliksiz kişiler kural koymaya çalışır." },
+      { proverb: "Sakalda keramet olsa, keçi şeyhlik ederdi", meaning: "Dış görünüş veya yaş, bilgelik için tek başına yeterli değildir." },
+      { proverb: "Sakla beni varken, bulunayım sana yokken", meaning: "Paranı ve imkanlarını iyi gününde biriktir ki kötü gününde yanında olsunlar." },
+      { proverb: "Sakla samanı, gelir zamanı", meaning: "Gereksiz görünen şeyler bile bir gün mutlaka işe yarar." },
+      { proverb: "Sakınılan göze çöp batar", meaning: "Üzerine çok düşülen, titizlikle korunan şeyler daha çabuk kazaya uğrar." },
+      { proverb: "Sana taşla vurana sen aşla vur", meaning: "Kötülüğe karşı iyilikle karşılık vermek en büyük erdemdir." },
+      { proverb: "Sana vereyim bir öğüt: Ununu elinle öğüt", meaning: "Kendi işini kendin yap, başkasına güvenerek yola çıkma." },
+      { proverb: "Sanat altın bileziktir", meaning: "Bir zanaat veya yetenek sahibi olmak, her zaman garantili bir geçim kaynağıdır." },
+      { proverb: "Sanatı ustadan görmeyen öğrenmez", meaning: "Bir işin incelikleri ancak tecrübeli bir ustadan öğrenilebilir." },
+      { proverb: "Sarhoştan deli bile korkar", meaning: "Ne yapacağı belli olmayan, kontrolsüz kişilerden herkes uzak durur." },
+      { proverb: "Sarmısak içli dışlı, soğan yalnız başlı", meaning: "Bazı insanlar çok sosyal ve iç içedir, bazıları ise yalnızlığı sever." },
+      { proverb: "Sarmısağı gelin etmişler, kırk gün kokusu çıkmamış", meaning: "Kötü bir huyu veya özelliği saklamaya çalışsan da bir süre sonra mutlaka belli olur." },
+      { proverb: "Sarı altının olacağına sarı samanın olsun", meaning: "Bazen paradan çok, eldeki somut birikim ve üretim daha değerlidir." },
+      { proverb: "Sarığı sarar, sarar, ulamı yetiştiği yere sokarsın", meaning: "İşleri olduğu kadar yapar, bittiği yerde bırakırsın." },
+      { proverb: "Satılık ziftin olsun, Selanik'ten kel gelir", meaning: "Eğer elinde ihtiyaç duyulan bir mal varsa, alıcısı en uzak yerden bile gelir." },
+      { proverb: "Sayılı günler tez geçer", meaning: "Belli bir süresi olan bekleyişler veya zorluklar çabuk biter." },
+      { proverb: "Sayılı koyunu kurt kapmaz", meaning: "Hesabı bilinen ve düzenli takip edilen işlerde kayıp yaşanmaz." },
+      { proverb: "Saç sefadan, tırnak cefadan uzar", meaning: "Vücuttaki değişimlerin bile kişinin ruh haliyle bir bağı vardır." },
+      { proverb: "Saçım ak mı, kara mı? Önüne düşünce görürsün", meaning: "Bir işin sonucu zamanı gelince kendiliğinden belli olur, merak etme." },
+      { proverb: "Sebepsiz kuş bile uçmaz", meaning: "Dünyadaki her olayın mutlaka mantıklı bir gerekçesi vardır." },
+      { proverb: "Sel gider kum kalır", meaning: "Gelip geçici heyecanlar biter, geriye sadece sağlam ve kalıcı olanlar kalır." },
+      { proverb: "Sel ile gelen yel ile gider", meaning: "Kolay ve haksız kazanılan şeyler, aynı hızla elden çıkar." },
+      { proverb: "Selam para, kelam para", meaning: "Her şeyin çıkara ve paraya dayandığı durumları eleştirmek için kullanılır." },
+      { proverb: "Sen ağa ben ağa, bu ineği kim sağa", meaning: "Herkes emir vermeye çalışırsa iş yapacak adam bulunmaz." },
+      { proverb: "Sen bilirsin deyince kavga olmaz", meaning: "Karşındakine hak verip tartışmayı uzatmamak huzuru sağlar." },
+      { proverb: "Sen bir garip Çingenesin, telli zurna nene gerek", meaning: "İnsan durumuna ve imkanına göre davranmalı, gösterişten kaçınmalıdır." },
+      { proverb: "Sen işlersen mal işler, insan öyle genişler", meaning: "Çalıştıkça servetin ve itibarın artar, ufkun açılır." },
+      { proverb: "Sen işten korkma, iş senden korksun", meaning: "Bir işe cesaretle ve azimle başlarsan o işi kolayca bitirirsin." },
+      { proverb: "Sen kazan da düşmana kalsın", meaning: "Çalışıp kazanmak her zaman iyidir, birikimin kime kalacağı önemli değildir." },
+      { proverb: "Sen kendini övme el seni övsün", meaning: "Başarılarını sen anlatma, bırak başkaları seni takdir etsin." },
+      { proverb: "Sen olursan bensiz, ben de olurum sensiz", meaning: "Kimse kimseye mecbur değildir, herkes kendi yoluna bakabilir." },
+      { proverb: "Sen sen, ben ben", meaning: "Herkes kendi işinden ve hayatından sorumludur, sınırlar belli olmalıdır." },
+      { proverb: "Senden devletli ile ortak olma", meaning: "Senden çok daha güçlü kişilerle iş yaparsan ezilebilirsin." },
+      { proverb: "Serçeden korkan darı ekmez", meaning: "Küçük tehlikeleri göze alamayanlar büyük işlere girişmemelidir." },
+      { proverb: "Serkeş öküz soluğu kasap dükkanında alır", meaning: "Söz dinlemeyen ve asilik yapanın sonu kötü olur." },
+      { proverb: "Sermayen bir yumurta ise taşa çal", meaning: "Çok küçük ve riskli bir birikime güvenerek büyük hayaller kurma." },
+      { proverb: "Sev beni, seveyim seni", meaning: "İnsanlardan sevgi ve saygı görmek istiyorsan önce sen göstermelisin." },
+      { proverb: "Sev seni seveni hak ile yeksan ise, sevme seni sevmeyeni Mısır'a sultan ise", meaning: "Gerçek değer sevgidedir, rütbede veya zenginlikte değil." },
+      { proverb: "Sevda geçer yalan olur, sonra sokar yılan olur", meaning: "Geçici heveslere kapılmak sonradan büyük üzüntülere yol açabilir." },
+      { proverb: "Sevenin kuluyum, sevmeyenin sultanı", meaning: "Bana değer verene değer veririm, vermeyeni ise hiç umursamam." },
+      { proverb: "Seyrek git sen dostuna, kalksın ayak üstüne", meaning: "Dost ziyaretlerini dozunda tut ki her gittiğinde sevgiyle karşılansın." },
+      { proverb: "Sinek küçüktür ama mide bulandırır", meaning: "Küçük ve önemsiz görünen şeyler bazen büyük huzursuzluklara sebep olur." },
+      { proverb: "Sinek pekmezciyi tanır", meaning: "Çıkar peşinde olanlar, kimden faydalanacaklarını çok iyi bilirler." },
+      { proverb: "Sirkesini, sarmısağını sayan paçayı yiyemez", meaning: "Küçük masraflardan veya zorluklardan kaçanlar büyük ödüllere ulaşamaz." },
+      { proverb: "Siyah inekten beyaz süt sağılır", meaning: "Dış görünüşü kötü veya sert olan birinden çok güzel sonuçlar çıkabilir." },
+      { proverb: "Sofu soğan yemez, bulunca sapını komaz", meaning: "Bazı kurallara çok bağlı görünenler, ellerine fırsat geçince herkesten çok yararlanırlar." },
+      { proverb: "Son gülen iyi güler", meaning: "Bir mücadelenin başında kimin önde olduğu değil, sonunda kimin kazandığı önemlidir." },
+      { proverb: "Son pişmanlık fayda vermez", meaning: "İş işten geçtikten sonra üzülmenin kimseye yararı yoktur." },
+      { proverb: "Sona kalan dona kalır", meaning: "Geç kalanlar, en kötü seçeneklere razı olmak zorunda kalır veya hiçbir şey alamaz." },
+      { proverb: "Sonradan gelen devlet devlet değildir", meaning: "İnsanın gençliğinde değil, yaşlılığında gelen zenginlik çok da keyif vermez." },
+      { proverb: "Sonradan gelenin evi uç, tarlası kıraç olur", meaning: "Bir topluluğa veya işe sonradan dahil olanlar en kötü şartlara razı olur." },
+      { proverb: "Sopayı yiyen eşek, atı geçer", meaning: "Zor ve baskı altında kalanlar bazen kapasitelerinin çok üstünde çalışırlar." },
+      { proverb: "Sora sora Bağdat bulunur", meaning: "Bilmediği şeyi sormaktan çekinmeyen kişi, en zor hedefe bile ulaşır." },
+      { proverb: "Soran yanılmamış", meaning: "Danışarak iş yapanlar hata yapma riskini en aza indirirler." },
+      { proverb: "Sorma kişinin aslını, sohbetinden bellidir", meaning: "Bir insanın kim olduğunu soyu sopu değil, konuşması ve karakteri gösterir." },
+      { proverb: "Soy asma, soyuna çeker", meaning: "Kişi mutlaka ailesinden ve köklerinden bir özellik taşır." },
+      { proverb: "Su akarken testiyi doldurmalı", meaning: "Fırsat varken ondan en iyi şekilde yararlanılmalıdır." },
+      { proverb: "Su aktığı yere akar", meaning: "İşler alışılmış düzeninde gitmeye devam eder, engel olunamaz." },
+      { proverb: "Su başından kesilir", meaning: "Bir sorun kökten halledilmeli veya emir en üst makamdan alınmalıdır." },
+      { proverb: "Su bulanmayınca durulmaz", meaning: "Huzura kavuşmak için bazen karışıklıkların yaşanması kaçınılmazdır." },
+      { proverb: "Su bulununca teyemmüm bozulur", meaning: "Asıl ve daha iyi çözüm varken geçici çözümlere gerek kalmaz." },
+      { proverb: "Su içene yılan bile dokunmaz", meaning: "En temel ihtiyaçlarını karşılayan kişiye düşmanı bile saygı göstermelidir." },
+      { proverb: "Su küçüğün, sofra büyüğün", meaning: "Su ikramında küçüklere öncelik verilir, yemekte ise büyüklere saygı duyulur." },
+      { proverb: "Su testisi su yolunda kırılır", meaning: "Bir insan neyin peşinde çok koşarsa, o yolda bir aksilikle karşılaşabilir." },
+      { proverb: "Su uyur, düşman uyumaz", meaning: "Tehlike geçmiş gibi görünse de her zaman tedbirli olmak gerekir." },
+      { proverb: "Suçu gelin etmişler, kimse güvey girmemiş", meaning: "Kimse kendi yaptığı hatayı veya suçu üstlenmek istemez." },
+      { proverb: "Sus küçüğün, söz büyüğün", meaning: "Büyüklerin olduğu yerde küçükler önce onları dinlemelidir." },
+      { proverb: "Suyu getiren de bir, testiyi kıran da", meaning: "Emek verenle zarar verenin aynı kefeye konulması adaletsizliktir." },
+      { proverb: "Sükut ikrardan gelir", meaning: "Bir iddiaya karşı susmak, onu kabul etmek anlamına gelebilir." },
+      { proverb: "Sürüden ayrılanı kurt kapar", meaning: "Dayanışmadan kopan ve tek başına hareket edenler zarar görür." },
+      { proverb: "Sütle giren huy, canla çıkar", meaning: "Çocuklukta edinilen alışkanlıklar ömür boyu değişmez." },
+      { proverb: "Sütsüz koyun meleğen olur", meaning: "İşi yapamayan veya yetersiz olanlar daha çok gürültü çıkarırlar." },
+      { proverb: "Sütten ağzı yanan, yoğurdu üfleyerek yer", meaning: "Bir olaydan ders alan kişi, benzer durumlarda çok daha temkinli davranır." },
+      { proverb: "Sıcağa kar mı dayanır?", meaning: "Güçlü bir etkinin karşısında zayıf olan şeyler hızla yok olur." },
+      { proverb: "Sırça köşkte oturan, komşusuna taş atmamalı", meaning: "Kendi kusurları olan kişi başkalarını eleştirmemelidir." },
+      { proverb: "Sıçan çıktığı deliği bilir", meaning: "Kurnaz kişi, başına bir iş gelirse nereye sığınacağını önceden planlar." },
+      { proverb: "Söyleyenden dinleyen arif gerek", meaning: "Anlatılanı doğru anlamak ve ders çıkarmak bir olgunluk belirtisidir." },
+      { proverb: "Söyleyene bakma, söyletene bak", meaning: "Bir sözün arkasındaki asıl gücü veya sebebi anlamaya çalış." },
+      { proverb: "Söz ağızdan çıkar", meaning: "Verilen söz mutlaka tutulmalıdır, şakası olmaz." },
+      { proverb: "Söz biliyorsan söyle, inansınlar; bilmiyorsan söyleme, seni bir adam sansınlar", meaning: "Gereksiz ve yanlış konuşmaktansa susmak daha iyidir." },
+      { proverb: "Söz gümüşse sükut altındır", meaning: "Konuşmak bazen iyidir ama yerinde susmak çok daha değerlidir." },
+      { proverb: "Söz var, dağa çıkarır; söz var, dağdan indirir", meaning: "Konuşma tarzı insanı hem çok yüceltebilir hem de çok zor duruma sokabilir." },
+      { proverb: "Söz var, iş bitirir; söz var, baş yitirir", meaning: "Doğru kelimeler başarı getirir, yanlış kelimeler ise felaket." },
+      { proverb: "Söz verme, verdinse dönme", meaning: "Söz namustur, verilen sözden geri dönülmez." },
+      { proverb: "Sözü söyle alana, kulağında kalana", meaning: "Söz ancak onu anlayacak ve değer verecek kişiye söylenmelidir." },
+      { proverb: "Sözünü bil, pişir; ağzını der, devşir", meaning: "Konuşmadan önce iyice düşün, kelimelerini tart." },
+      { proverb: "Tabak sevdiği deriyi yerden yere çalar", meaning: "Seven kişi, sevdiği kimsenin daha iyi olması için onu zorlu eğitimlerden geçirebilir." },
+      { proverb: "Talihsiz hacıyı deve üstünde yılan sokar", meaning: "Şanssız insanın başına, en güvenli göründüğü yerde bile aksilik gelebilir." },
+      { proverb: "Tan yeri ağarınca hırsızın gözü kararır", meaning: "Kötü işler yapanlar, gerçeklerin ortaya çıkacağı vakit geldiğinde korkarlar." },
+      { proverb: "Tarlada izi olmayanın harmanında yüzü olmaz", meaning: "Zamanında çalışıp emek vermeyen, karşılığını beklemeye hak kazanamaz." },
+      { proverb: "Taş yerinde ağırdır", meaning: "İnsan kendi çevresinde ve bildiği yerde daha saygın ve etkili olur." },
+      { proverb: "Taşıma su ile değirmen dönmez", meaning: "Dışarıdan gelen yardımlarla büyük ve sürekli bir iş yürütülemez." },
+      { proverb: "Tatlı dil yılanı deliğinden çıkarır", meaning: "Güzel ve nazik konuşma, çözülmesi en zor sorunları bile halleder." },
+      { proverb: "Tatlı tatlı yemenin acı acı geğirmesi olur", meaning: "Ölçüsüzce yapılan eğlencelerin ve harcamaların sonu sıkıntılı olur." },
+      { proverb: "Tavşan dağa küsmüş, dağın haberi olmamış", meaning: "Önemsiz birinin büyük birine küsmesi, büyük olanın umurunda bile olmaz." },
+      { proverb: "Tek kanatla kuş uçmaz", meaning: "Büyük işler başarmak için yardımlaşma ve dayanışma şarttır." },
+      { proverb: "Tekkeyi bekleyen çorbayı içer", meaning: "Bir işte sabırla çalışan, sonunda mutlaka karşılığını alır." },
+      { proverb: "Tembele iş buyur sana akıl öğretsin", meaning: "Çalışmak istemeyen kişi, işi yapmamak için bin tane bahane üretir." },
+      { proverb: "Tencere yuvarlanmış kapağını bulmuş", meaning: "Birbirine benzeyen, tencere kapak gibi uyumlu kişiler bir araya gelmiş." },
+      { proverb: "Tereciye tere satılmaz", meaning: "Bir konunun uzmanına o konuyu öğretmeye çalışmak saçmadır." },
+      { proverb: "Terzi kendi söküğünü dikemez", meaning: "İnsanlar başkalarına yardım ettikleri konularda bazen kendilerine faydalı olamazlar." },
+      { proverb: "Teyze ana yarısıdır", meaning: "Teyze, yeğenlerine karşı anne kadar şefkatli ve yakındır." },
+      { proverb: "Tilkinin dönüp geleceği yer kürkçü dükkanıdır", meaning: "Maceraya atılan kişi, sonunda yine alışık olduğu yere dönmek zorunda kalır." },
+      { proverb: "Tırnağın varsa başını kaşı", meaning: "İnsan kendi işini ancak kendi çabası ve imkanıyla çözebilir." },
+      { proverb: "Tok acın halinden anlamaz", meaning: "Varlıklı olanlar, yoksulların çektiği sıkıntıları tam olarak kavrayamazlar." },
+      { proverb: "Toprağı işleyen ekmeği dişler", meaning: "Çalışan ve emek veren kişi karşılığını mutlaka alır." },
+      { proverb: "Ucuz etin yahnisi tatsız olur", meaning: "Ucuza mal edilen şeyler kalitesizdir ve beklenen sonucu vermez." },
+      { proverb: "Ucuzdur vardır illeti, pahalıdır vardır hikmeti", meaning: "Bir malın fiyatı çok düşükse mutlaka bir kusuru, yüksekse de bir kalitesi vardır." },
+      { proverb: "Uluyu dinlemeyen ulur", meaning: "Tecrübeli büyüklerin sözünü dinlemeyenler, sonunda pişman olup sızlanırlar." },
+      { proverb: "Ummadığın taş baş yarar", meaning: "Küçümsediğin kişi veya durumlar, beklemediğin kadar büyük etkiler yaratabilir." },
+      { proverb: "Umut fakirin ekmeğidir", meaning: "Darda olan kişi, işlerin düzeleceği hayaliyle hayata tutunur." },
+      { proverb: "Ununu elemiş eleğini duvara asmış", meaning: "Hayattaki sorumluluklarını tamamlamış, artık köşesine çekilmiş kişi." },
+      { proverb: "Ustanın çekici bin altın", meaning: "Bilgi ve tecrübeyle yapılan küçük bir müdahale, bazen her şeyden daha değerlidir." },
+      { proverb: "Utanma pazar, dostluğu bozar", meaning: "İş ve alışveriş hayatında dürüst ve açık olunmazsa dostluklar zarar görür." },
+      { proverb: "Uyku ölümün kardeşidir", meaning: "Uyku sırasında insanın dış dünya ile bağı kesilir, yarı ölü gibidir." },
+      { proverb: "Uyuyan yılanın kuyruğuna basma", meaning: "Kendi halindeki tehlikeli birini durduk yere kışkırtma." },
+      { proverb: "Uz duran çok yaşar", meaning: "Kavgadan ve beladan uzak duran kişi, huzurlu ve uzun bir ömür sürer." },
+      { proverb: "Uzaktan davulun sesi hoş gelir", meaning: "İşin içinde olmayanlara, başkalarının hayatı veya işi çok kolay görünür." },
+      { proverb: "Üç göç, bir yangın yerini tutar", meaning: "Sık sık yer değiştirmek ve taşınmak, eşyaların yıpranmasına ve büyük maddi kayıplara yol açar." },
+      { proverb: "Üç kuruşluk eşeğin beş paralık sıpası olur", meaning: "Değersiz ve niteliksiz şeylerden doğan sonuçlar da genellikle öyle olur." },
+      { proverb: "Üç sabah erken kalkan, bir gün kazanır", meaning: "Zamanı iyi kullanan ve işine erken başlayan kişi, başkalarından çok daha önde olur." },
+      { proverb: "Üçlenmemiş eken, olmamış biçer", meaning: "Bir işi tam kuralına göre ve yeterince emek vererek yapmayan, beklediği verimi alamaz." },
+      { proverb: "Ürkütme kurbağayı, yiğit edersin", meaning: "Küçük bir düşmanı veya rakibi gereksiz yere tahrik edersen, onu cesaretlendirip başına bela edersin." },
+      { proverb: "Üslûb-u beyân ayniyle insan", meaning: "Bir insanın konuşma tarzı ve dili, onun karakterini ve kişiliğini yansıtır." },
+      { proverb: "Üveye etme özünde bulursun, geline etme kızında bulursun", meaning: "Başkasına yaptığın haksızlık veya kötülük, gün gelir en sevdiklerinin başına gelir." },
+      { proverb: "Üzerine laf düşmedikçe uyu", meaning: "Seni ilgilendirmeyen veya fikrin sorulmayan konularda sessiz kalmak en iyisidir." },
+      { proverb: "Üzüm üzüme baka baka kararır", meaning: "İnsanlar beraber vakit geçirdikleri kişilerin özelliklerini alırlar." },
+      { proverb: "Üzümün çöpü var, armudun sapı", meaning: "Her şeyde bir kusur arayan kişi, kusursuz bir şey bulamaz ve sonuçta elde hiçbir şey kalmaz." },
+      { proverb: "Üzümünü ye, bağını sorma", meaning: "Sana sunulan imkanın tadını çıkar, kaynağını gereksiz yere kurcalayıp tadını kaçırma." },
+      { proverb: "Üşenenin oğlu, kızı olmamış", meaning: "Tembellik eden, çaba göstermeyen kişi hayatta hiçbir eser veya başarı ortaya koyamaz." },
+      { proverb: "Ürümesini bilmeyen it, sürüye kurt getirir", meaning: "Nerede ne yapacağını bilmeyen beceriksiz kişi, korumaya çalıştığı işe büyük zarar verir." },
+      { proverb: "Ürüyen köpek ısırmaz", meaning: "Bağırıp çağırarak başkalarını korkutmaya çalışanlardan genellikle zarar gelmez." },
+      { proverb: "Vakit nakittir", meaning: "Zaman çok değerlidir, onu boş işlerle harcamayıp kazanca dönüştürmek gerekir." },
+      { proverb: "Vakitsiz açılan gül çabuk solar", meaning: "Zamanı gelmeden, hazırlıksız başlanan işler uzun ömürlü olmaz ve başarısızlıkla sonuçlanır." },
+      { proverb: "Vakitsiz öten horozun başını keserler", meaning: "Her sözün ve işin bir zamanı vardır; uygunsuz zamanda konuşanlar zarar görür." },
+      { proverb: "Var evi kerem evi, yok evi verem evi", meaning: "Varlıklı evde huzur ve ikram olur, yoksul evde ise geçim sıkıntısı ve dert olur." },
+      { proverb: "Var eli titremez", meaning: "Varlıklı ve cömert olan kişi, yardım yaparken veya harcama yaparken tereddüt etmez." },
+      { proverb: "Var varlatır, yok söyletir", meaning: "Elde imkan varsa yeni işler açılır, yokluk varsa sadece şikayet ve dert konuşulur." },
+      { proverb: "Vardığın yer körse gözünü kapa", meaning: "İçinde bulunduğun çevreye ve topluma uyum sağlamak zorundasın." },
+      { proverb: "Varını veren utanmamış", meaning: "Eldeki tüm imkanıyla yardım eden kişi, az da olsa görevini yapmış sayılır." },
+      { proverb: "Varsa eşin rahattır başın", meaning: "İyi bir hayat arkadaşı olan kişi, hayatın zorluklarına karşı daha huzurlu olur." },
+      { proverb: "Varsa hünerin, her yerde vardır yerin", meaning: "Bir konuda uzman olan ve yeteneği olan kişi her yerde iş bulur ve saygı görür." },
+      { proverb: "Varsa pulun, herkes kulun; yoksa pulun, dardır yolun", meaning: "Parası olanın çevresinde çok kişi olur, yoksul olan ise hayatta tek başına zorlanır." },
+      { proverb: "Venedik'ten panzehir gelinceye kadar, Mısır'da adamı yılan helâk eder", meaning: "Uzak yerden gelecek olan yardım, çok acil durumlarda işe yaramaz." },
+      { proverb: "Veren el, alan elden üstündür", meaning: "Yardım eden ve cömert davranan kişi, muhtaç olandan daha saygındır." },
+      { proverb: "Veren eli herkes öper", meaning: "Cömert ve yardımsever insanlara toplumda herkes saygı gösterir." },
+      { proverb: "Veren eli kimse kesmez", meaning: "İyilik yapan ve çevresine faydası olan kişiye kimse zarar vermek istemez." },
+      { proverb: "Veresiye şarap içen, iki kez sarhoş olur", meaning: "Borçla keyif yapan, hem içtiğinde hem de borcu ödeme vakti geldiğinde sıkıntı çeker." },
+      { proverb: "Verip pişman olmaktan, vermeyip düşman olmak yeğdir", meaning: "Geri alamayacağın bir şeyi verip üzülmektense, en baştan vermemek daha iyidir." },
+      { proverb: "Verirsen doyur, vurursan duyur", meaning: "Bir iş yapılıyorsa tam yapılmalı; yardım ediliyorsa ihtiyacı tam karşılamalıdır." },
+      { proverb: "Vermeyince Mabut, ne yapsın Mahmut?", meaning: "Allah birine bir imkan veya şans vermedikçe, kulun çabası bazen yetersiz kalır." },
+      { proverb: "Vuran mı yiğit, vur diyen mi? Vur diyen", meaning: "Bir işi fiilen yapandan çok, o işin sorumluluğunu alıp emrini veren daha güçlüdür." },
+      { proverb: "Vurmak da yiğitlik, kaçmak da", meaning: "Savaşta veya hayatta duruma göre hamle yapmak kadar, stratejik geri çekilme de bir cesaret işidir." },
+      { proverb: "Vücut kocar, gönül kocamaz", meaning: "İnsan yaşlansa da istekleri, arzuları ve yaşama sevinci her zaman genç kalabilir." },
+      { proverb: "Ya evlat bir, ya ocak kör", meaning: "Tek çocuklu aile, çocuğu olmayan aile kadar risk altındadır; çocuk tek olmamalıdır." },
+      { proverb: "Ya işten artar, ya dişten", meaning: "Mal sahibi olmak için ya çok çalışıp kazanmak ya da çok tasarruf etmek gerekir." },
+      { proverb: "Ya olduğun gibi görün, ya göründüğün gibi ol", meaning: "İnsan içi neyse dışı da o olmalı, dürüst ve şeffaf davranmalıdır." },
+      { proverb: "Yağmur rahmet, kar berekettir", meaning: "Yağışlar doğa ve tarım için hayati önem taşır, iyilik getirir." },
+      { proverb: "Yalancının mumu yatsıya kadar yanar", meaning: "Söylenen yalanlar çok geçmeden ortaya çıkar." },
+      { proverb: "Yalnız taş, duvar olmaz", meaning: "İnsan tek başına büyük işler başaramaz, dayanışma şarttır." },
+      { proverb: "Yanlış hesap Bağdat'tan döner", meaning: "Hatalı bir karar veya işlem ne kadar ilerlemiş olursa olsun mutlaka düzeltilir." },
+      { proverb: "Yara, sıcakken sarılır", meaning: "Bir acı veya sorun tazeyken hemen müdahale edilip çözülmelidir." },
+      { proverb: "Yarım elma, gönül alma", meaning: "Küçük bir hediye veya ilgi bile karşıdaki kişiyi mutlu etmeye yeter." },
+      { proverb: "Yarım hekim candan eder, yarım hoca dinden eder", meaning: "Bir işi tam bilmeyen yetersiz kişilerin rehberliği felaketle sonuçlanır." },
+      { proverb: "Yaş kesen, baş keser", meaning: "Canlı bir ağacı sebepsiz yere kesmek, bir insanın canına kıymak kadar büyük bir suçtur." },
+      { proverb: "Yatan öküze yem yok", meaning: "Çalışmayan, çaba göstermeyen kişi rızkını kazanamaz." },
+      { proverb: "Yavuz hırsız ev sahibini bastırır", meaning: "Bazı suçlu kişiler o kadar arsızdır ki haklı olanı suçlu çıkarırlar." },
+      { proverb: "Yazın başı pişenin, kışın aşı pişer", meaning: "Sıcakta, zor şartlarda çalışan kişi kışın rahat eder, karnı doyar." },
+      { proverb: "Yazın gölge hoş, kışın çuval boş", meaning: "Gençliğinde veya vaktinde çalışmayıp eğlenen, yaşlılığında darlık çeker." },
+      { proverb: "Yelin kayadan ne koparır", meaning: "Sağlam karakterli ve güçlü kişilere, dışarıdan gelen küçük saldırılar zarar veremez." },
+      { proverb: "Yenilen pehlivan, güreşe doymaz", meaning: "Başarısızlığı kabullenemeyen kişi, sürekli yeniden denemek için bahane arar." },
+      { proverb: "Yerin kulağı var", meaning: "Gizli konuşulan bir şey hiç beklenmedik bir şekilde başkaları tarafından duyulabilir." },
+      { proverb: "Yiğidi öldür; hakkını yeme", meaning: "Birini sevmesen de, düşmanın olsa da başarısını ve iyi yönlerini takdir etmelisin." },
+      { proverb: "Yiğidin malı meydandadır", meaning: "Cömert ve dürüst kişi varlığını saklamaz, her şeyi açıktır." },
+      { proverb: "Yiğit lakabıyla anılır", meaning: "Kişinin karakteri ve yaptıkları ona takılan isimle ölümsüzleşir." },
+      { proverb: "Yılanın başı küçükken ezilir", meaning: "Tehlike büyümeden, yolun başındayken önlem alınmalıdır." },
+      { proverb: "Yol sormakla bulunur", meaning: "Bilmediği şeyi çekinmeden soran kişi hedefine ulaşır." },
+      { proverb: "Yol yürümekle, borç ödemekle biter", meaning: "Zor görünen işler azar azar da olsa üstüne gidildikçe tamamlanır." },
+      { proverb: "Yuvarlanan taş, yosun tutmaz", meaning: "Sürekli yer değiştiren, bir işe odaklanmayan kişi istikrar ve başarı sağlayamaz." },
+      { proverb: "Yuvayı yapan dişi kuştur", meaning: "Evin düzenini, tasarrufunu ve mutluluğunu sağlayan temel kişi kadındır." },
+      { proverb: "Yüksek dağın başı dumanlı olur", meaning: "Büyük sorumluluk alan veya üst makamda olan kişilerin derdi ve sıkıntısı çok olur." },
+      { proverb: "Yüz verme arsız olur, az verme hırsız olur", meaning: "İnsanlara karşı davranışlarında ve verdiğin imkanlarda dengeyi korumalısın." },
+      { proverb: "Zahirenin ambarı sabanın ucundadır", meaning: "Bol ürün almak isteyen toprağı iyi sürmeli ve çok çalışmalıdır." },
+      { proverb: "Zahmetsiz rahmet olmaz", meaning: "Sıkıntı çekmeden, emek vermeden güzel sonuçlara ulaşılamaz." },
+      { proverb: "Zalim kadıdan insaflı subaşı yeğdir", meaning: "Adaleti zulme dönüştüren üst mevkideki birinden, insaflı olan alt mevkideki biri daha iyidir." },
+      { proverb: "Zaman sana uymazsa sen zamana uy", meaning: "Koşullar değiştiğinde direnmemeli, şartlara ayak uydurmalısın." },
+      { proverb: "Zaman, büyük bir ilaçtır", meaning: "Yaşanan büyük acılar ve dertler zaman geçtikçe hafifler ve unutulur." },
+      { proverb: "Zan, hatıranın yalanıdır", meaning: "Kesin bilgiye dayanmayan tahminler, insanı gerçeklerden uzaklaştırır." },
+      { proverb: "Zannetmediğin yerden tilki çıkar", meaning: "Hiç beklemediğin anda ve yerde kurnazca bir durumla karşılaşabilirsin." },
+      { proverb: "Zarar kârın kardeşidir", meaning: "İş hayatında kazanmak kadar kaybetmek de doğal bir durumdur." },
+      { proverb: "Zararın neresinden dönülse kârdır", meaning: "Bir hatayı veya zararlı bir işi ne kadar erken bırakırsan o kadar iyidir." },
+      { proverb: "Zelzeleyi gören yangına razı olur", meaning: "Çok büyük bir felaketle karşılaşan kişi, daha küçük bir zarara şükreder." },
+      { proverb: "Zemheride kar yağmadan kan yağması iyi", meaning: "Kışın en şiddetli zamanında kar yağması, tarım ve bereket için çok önemlidir." },
+      { proverb: "Zemheride sür de çalı ile sür", meaning: "İşin zamanı geçtiğinde, en kötü araçlarla bile olsa o işi yapmaya çalışmak gerekir." },
+      { proverb: "Zemheride yoğurt isteyen cebinde bir inek taşır", meaning: "Olmayacak zamanda imkansız bir şey isteyen, onun maliyetine katlanmak zorundadır." },
+      { proverb: "Zengin arabasını dağdan aşırır, züğürt düz ovada yolunu şaşırır", meaning: "Parası olan zor işleri kolayca halleder, parası olmayan en basit işlerde takılır." },
+      { proverb: "Zengin giyerse sağlıcakla, fakir giyerse nerden buldu ki derler", meaning: "Toplumda insanların maddi durumuna göre farklı ve adaletsiz yargılamalar yapılır." },
+      { proverb: "Zengin helvasını baldan pişirir, züğürt derman için pekmez bulamaz", meaning: "İmkanı olan her şeyin en iyisini yapar, imkanı olmayan en temel ihtiyacını karşılayamaz." },
+      { proverb: "Zengin kesesini, züğürt dizini döver", meaning: "Zengin para harcayarak sorun çözer, fakir ise sadece üzülüp çaresizce dövünür." },
+      { proverb: "Zengin silkinse fakir bay olur", meaning: "Zenginin yaptığı çok küçük bir yardım bile fakiri refaha kavuşturabilir." },
+      { proverb: "Zengine bir kıvılcım, güzele bir sivilce yetermiş", meaning: "Sahip olunan büyük değerler (servet veya güzellik) küçük bir kaza ile yok olabilir." },
+      { proverb: "Zengine dokun geç, züğürtten sakın geç", meaning: "Zenginle uğraşmak zordur ama çaresiz kalmış kişinin öfkesinden daha çok korkmak gerekir." },
+      { proverb: "Zenginin ayıbı, fukaranın hastalığı meydana çıkmaz", meaning: "Zenginin hataları parasıyla örtülür, fakirin derdiyle ise kimse ilgilenmez." },
+      { proverb: "Zenginin azğını, kürk giyer yaz günü", meaning: "Varlıklı kişi toplum kurallarının dışına çıksa da kimse ona ses çıkaramaz." },
+      { proverb: "Zenginin basması ipekli görünür", meaning: "Parası olanın sıradan eşyaları bile başkalarına çok değerliymiş gibi gelir." },
+      { proverb: "Zenginin gönlü olasıya, fakirin canı çıkar", meaning: "Güçlü birinin keyfini beklerken, ona muhtaç olan kişi büyük sıkıntılar çeker." },
+      { proverb: "Zenginin horozu bile yumurtlar", meaning: "Şanslı ve zengin olanın her işi rast gider, imkansız denilen şeyler bile olur." },
+      { proverb: "Zenginin iki dünyası da mamurdur", meaning: "Parası olan hem dünyada rahat eder hem de hayır işleyerek ötesini hazırlar." },
+      { proverb: "Zenginin malı, züğürdün çenesini yorar", meaning: "İnsanlar başkalarının serveti hakkında konuşarak boş yere vakit harcarlar." },
+      { proverb: "Zerdaliden kaval olmaz", meaning: "Yetersiz ve kalitesiz malzemeden veya kişiden nitelikli bir iş çıkmaz." },
+      { proverb: "Ziyan olan koyunun kuyruğu yağlı olur", meaning: "Kaybedilen bir şey, insanların gözünde olduğundan daha değerli görünmeye başlar." },
+      { proverb: "Zor kapıdan girerse, şeriat bacadan çıkar", meaning: "Baskı ve zorbalığın olduğu yerde adalet ve kanunlar işlemez hale gelir." },
+      { proverb: "Zora dağlar dayanmaz", meaning: "Büyük bir güç karşısında en sağlam görünen engeller bile yıkılır." },
+      { proverb: "Zorla güzellik olmaz", meaning: "Birine bir şeyi baskıyla yaptırmak asla istenen verimi ve güzelliği sağlamaz." },
+      { proverb: "Zulüm ile âbad olanın akıbeti berbat olur", meaning: "Kötülük ve haksızlıkla yükselenlerin sonu mutlaka felaket olur." },
+      { proverb: "Zurnada peşrev olmaz", meaning: "Kuralsız ve düzensiz yapılan işlerde yöntem aranmaz." },
+      { proverb: "Zurnayı biz çaldık parsayı o topladı", meaning: "Emeği biz verdik ama kazancı ve takdiri başkası aldı." },
+      { proverb: "Züğürt olup düşünmektense, uyuz olup kaşınmak yeğdir", meaning: "Geçim derdiyle kafa yormak, fiziksel bir rahatsızlıktan daha zordur." },
+      { proverb: "Züğürtlük, zadeliği bozar", meaning: "Yoksulluk, soylu ve terbiyeli bir insanın bile tavırlarını değiştirebilir." },
+      { proverb: "Zırva tevil götürmez", meaning: "Anlamsız ve saçma bir sözü mantıklı bir hale getirmeye çalışmak boşunadır." },
+      { proverb: "Şahin küçük et yer, deve büyük ot yer", meaning: "Değer, fiziksel büyüklükle değil nitelikle ve güçle ölçülür." },
+      { proverb: "Şahin küçüktür ama koca turnayı havadan indirir", meaning: "Küçük görünen şeyler, strateji ve güçle kendinden çok büyük işler başarabilir." },
+      { proverb: "Şakanın sonu kakadır", meaning: "Ölçüsü kaçan şakalar sonunda kavgaya veya kırgınlığa sebep olur." },
+      { proverb: "Şap ile şeker bir değil", meaning: "Dış görünüşü benzese de nitelikleri tamamen farklı olan şeyler karıştırılmamalıdır." },
+      { proverb: "Şaraptan bozma sirke keskin olur", meaning: "İyi bir durumdan kötü bir duruma düşen veya değişen kişi çok daha sert ve acımasız olabilir." },
+      { proverb: "Şapkası dar gelen başım büyük sanır", meaning: "Kendi yetersizliğini kabul etmeyen, suçu hep dış şartlarda arar." },
+      { proverb: "Şeyh uçmaz müridi uçurur", meaning: "Bir kişiyi olduğundan daha büyük gösteren, onun etrafındaki aşırı hayranlarıdır." },
+      { proverb: "Şimşek çakmadan gök gürlemez", meaning: "Her olayın mutlaka önceden beliren bir işareti veya sebebi vardır." },
+      { proverb: "Şık şık eden nalçadır, iş bitiren akçadır", meaning: "Gösterişli laflar güzeldir ama asıl sonucu para ve imkan belirler." },
+      { proverb: "Şöhret afettir", meaning: "Tanınmış olmak insanı kibire sürükleyebilir veya başına iş açabilir." },
+    ];
+
+    let currentCorrectProverb = "";
+    let fillAnswer = "";
+
+    function nextQuestion() {
+      const feedback = document.getElementById('game-feedback');
+      const optionsDiv = document.getElementById('game-options');
+      const meaningP = document.getElementById('game-meaning');
+      feedback.textContent = "";
+      feedback.className = "h-8 font-bold text-2xl tracking-tight transition-all duration-300";
+      optionsDiv.innerHTML = "";
+      const shuffled = [...proverbsData].sort(() => 0.5 - Math.random());
+      const selected = shuffled.slice(0, 4);
+      const correct = selected[0];
+      currentCorrectProverb = correct.proverb;
+      meaningP.textContent = `"${correct.meaning}"`;
+      selected.sort(() => 0.5 - Math.random()).forEach(item => {
+        const btn = document.createElement('button');
+        btn.textContent = item.proverb;
+        btn.className = "bg-white/10 hover:bg-white/20 border border-white/20 p-5 rounded-2xl transition-all text-lg font-bold hover:scale-[1.02] active:scale-95 shadow-lg";
+        btn.onclick = () => checkAnswer(item.proverb, btn);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(guess, btn) {
+      const feedback = document.getElementById('game-feedback');
+      if (guess === currentCorrectProverb) {
+        feedback.textContent = "🚀 TEBRİKLER! TAM İSABET.";
+        feedback.className = "h-8 font-black text-2xl mt-4 text-green-300";
+        btn.className = "bg-green-500 text-white p-5 rounded-2xl scale-105 shadow-2xl font-bold transition-all";
+      } else {
+        feedback.textContent = "❌ YANLIŞ CEVAP! TEKRAR DENE.";
+        feedback.className = "h-8 font-black text-2xl mt-4 text-red-400";
+        btn.className = "bg-red-600 text-white p-5 rounded-2xl opacity-50 font-bold transition-all cursor-not-allowed";
+        btn.disabled = true;
+      }
+    }
+
+    function nextFill() {
+      const item = proverbsData[Math.floor(Math.random() * proverbsData.length)];
+      const words = item.proverb.split(" ");
+      const validIndexes = words.map((w, i) => i).filter(i => words[i].replace(/[^a-zA-ZğüşıöçĞÜŞİÖÇ]/g, "").length > 2);
+      const randomIndex = validIndexes[Math.floor(Math.random() * validIndexes.length)];
+      fillAnswer = words[randomIndex].replace(/[.,!?]/g, "");
+      const blanked = words.map((w, i) => i === randomIndex ? "_____" : w).join(" ");
+      document.getElementById("fill-question").textContent = `"${blanked}"`;
+      document.getElementById("fill-feedback").textContent = "";
+      document.getElementById("fill-input").value = "";
+      document.getElementById("fill-input").className = "flex-1 px-6 py-4 text-xl rounded-2xl border-2 border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-white outline-none focus:border-blue-500 transition-all";
+    }
+
+    function checkFill() {
+      const input = document.getElementById("fill-input");
+      const feedback = document.getElementById("fill-feedback");
+      const guess = input.value.trim().toLowerCase();
+      const correct = fillAnswer.toLowerCase();
+      if (guess === correct) {
+        feedback.textContent = "🎉 DOĞRU!";
+        feedback.className = "h-8 font-black text-2xl mb-4 text-green-500";
+        input.className = "flex-1 px-6 py-4 text-xl rounded-2xl border-2 border-green-500 dark:bg-gray-900 dark:text-white outline-none transition-all";
+      } else {
+        feedback.textContent = `❌ Yanlış! Doğrusu: "${fillAnswer}"`;
+        feedback.className = "h-8 font-black text-2xl mb-4 text-red-500";
+        input.className = "flex-1 px-6 py-4 text-xl rounded-2xl border-2 border-red-500 dark:bg-gray-900 dark:text-white outline-none transition-all";
+      }
+    }
+
+    function createAlphabet() {
+      const alphabetDiv = document.getElementById('alphabet');
+      const letters = 'ABCÇDEFGHIİKLMNOÖPRSŞTUÜVYZ'.split('');
+      letters.forEach(letter => {
+        const btn = document.createElement('button');
+        btn.textContent = letter;
+        btn.className = 'px-6 py-4 bg-white dark:bg-gray-800 hover:bg-blue-600 hover:text-white rounded-2xl font-bold text-xl shadow-md transition-all active:scale-95';
+        btn.onclick = () => filterByLetter(letter);
+        alphabetDiv.appendChild(btn);
+      });
+    }
+
+    function createCard(proverb) {
+      const card = document.createElement('div');
+      card.className = 'card bg-white dark:bg-gray-800 p-7 rounded-3xl shadow-xl cursor-pointer border border-gray-200 dark:border-gray-700';
+      card.innerHTML = `
+        <div class="flex justify-between items-start mb-4">
+          <h3 class="text-2xl font-bold text-blue-700 dark:text-blue-400 leading-tight">"${proverb.proverb}"</h3>
+          <button onclick="copyToClipboard('${proverb.proverb.replace(/'/g, "\\'")}'); event.stopImmediatePropagation();"
+                  class="text-gray-400 hover:text-blue-500 transition-colors p-2">
+            <i class="fas fa-copy text-2xl"></i>
+          </button>
+        </div>
+        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">${proverb.meaning}</p>
+      `;
+      card.onclick = () => alert(`"${proverb.proverb}"\n\nAnlamı:\n${proverb.meaning}`);
+      return card;
+    }
+
+    function renderResults(filtered) {
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = '';
+      if (filtered.length === 0) {
+        resultsDiv.innerHTML = `<p class="col-span-3 text-center py-20 text-2xl text-gray-500 dark:text-gray-400 font-bold">😕 Eşleşen bir sonuç bulunamadı.</p>`;
+        return;
+      }
+      filtered.forEach(item => resultsDiv.appendChild(createCard(item)));
+    }
+
+    function filterByLetter(letter) {
+      const filtered = proverbsData.filter(item => item.proverb.toUpperCase().startsWith(letter));
+      renderResults(filtered);
+    }
+
+    function setupSearch() {
+      const input = document.getElementById('searchInput');
+      input.addEventListener('input', () => {
+        const term = input.value.toLowerCase().trim();
+        const filtered = proverbsData.filter(item =>
+          item.proverb.toLowerCase().includes(term) ||
+          item.meaning.toLowerCase().includes(term)
+        );
+        renderResults(filtered);
+      });
+    }
+
+    window.copyToClipboard = function(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert('✅ Kopyalandı!');
+      }).catch(() => {
+        alert('Kopyalama başarısız oldu.');
+      });
+    };
+
+    window.onload = () => {
+      createAlphabet();
+      renderResults(proverbsData);
+      setupSearch();
+      nextQuestion();
+      nextFill();
+      const dayIndex = Math.floor(Date.now() / 86400000) % proverbsData.length;
+      const daily = proverbsData[dayIndex];
+      document.getElementById('dp-proverb').textContent = `"${daily.proverb}"`;
+      document.getElementById('dp-meaning').textContent = daily.meaning;
+    };
+  </script>
+</body>
+</html>
