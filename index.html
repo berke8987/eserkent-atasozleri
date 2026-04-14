@@ -21,6 +21,7 @@
     .game-gradient { background: linear-gradient(135deg, #6366f1, #a855f7); }
     @keyframes bounce-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
     .animate-bounce-slow { animation: bounce-slow 2s infinite; }
+    .fav-btn.active { color: #ef4444; }
   </style>
 </head>
 <body class="bg-gray-100 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen">
@@ -34,6 +35,28 @@
     </div>
   </header>
 
+  <!-- NAV MENÜ -->
+  <nav class="bg-white dark:bg-gray-900 shadow-lg sticky top-0 z-50 border-b border-gray-200 dark:border-gray-700">
+    <div class="max-w-6xl mx-auto px-6 flex gap-2 justify-center py-3 flex-wrap">
+      <button onclick="showSection('atasozleri')" id="nav-atasozleri"
+        class="nav-btn px-8 py-3 rounded-2xl font-black text-lg transition-all active:scale-95 flex items-center gap-2 bg-blue-600 text-white shadow-lg">
+        📖 Atasözleri
+      </button>
+      <button onclick="showSection('oyunlar')" id="nav-oyunlar"
+        class="nav-btn px-8 py-3 rounded-2xl font-black text-lg transition-all active:scale-95 flex items-center gap-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-purple-600 hover:text-white">
+        🎮 Oyunlar
+      </button>
+      <button onclick="showSection('favoriler')" id="nav-favoriler"
+        class="nav-btn px-8 py-3 rounded-2xl font-black text-lg transition-all active:scale-95 flex items-center gap-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-red-500 hover:text-white">
+        ❤️ Favoriler
+      </button>
+      <button onclick="toggleDark()" id="dark-toggle"
+        class="px-5 py-3 rounded-2xl font-black text-lg transition-all active:scale-95 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-yellow-300 hover:bg-gray-200 dark:hover:bg-gray-700">
+        🌙
+      </button>
+    </div>
+  </nav>
+
   <!-- GÜNÜN ATASÖZÜ -->
   <div class="max-w-4xl mx-auto px-6 py-6">
     <div id="daily-proverb" class="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl border border-yellow-200 dark:border-yellow-900 text-center">
@@ -44,6 +67,9 @@
   </div>
 
   <div class="max-w-7xl mx-auto px-6 py-10">
+
+    <!-- OYUNLAR BÖLÜMÜ -->
+    <div id="section-oyunlar" style="display:none">
 
     <!-- TAHMİN MOTORU -->
     <div class="max-w-4xl mx-auto mb-16">
@@ -59,7 +85,7 @@
           </div>
           <div id="game-options" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
           <div class="flex flex-col items-center gap-4 mt-6">
-            <button onclick="nextQuestion()"
+            <button onclick="skipQuestion()"
                     class="bg-white text-indigo-600 px-12 py-4 rounded-2xl font-black text-xl hover:bg-yellow-400 hover:text-gray-900 transition-all shadow-xl active:scale-95 flex items-center gap-3">
               <i class="fas fa-forward"></i> SIRADAKİ SORU
             </button>
@@ -97,6 +123,62 @@
       </div>
     </div>
 
+    <!-- EŞLEŞTİRME OYUNU -->
+    <div class="max-w-4xl mx-auto mb-16">
+      <div style="background: linear-gradient(135deg, #0f766e, #0d9488);" class="rounded-[2.5rem] p-10 shadow-2xl text-white text-center border-4 border-white/20 relative overflow-hidden">
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+        <h2 class="text-3xl font-black mb-2 flex items-center justify-center gap-3 tracking-tighter">
+          <i class="fas fa-puzzle-piece text-yellow-300"></i> EŞLEŞTİRME OYUNU
+        </h2>
+        <p class="text-white/70 mb-4 text-sm">Atasözünü doğru anlamıyla eşleştir</p>
+        <!-- ZORLUK SEVİYESİ -->
+        <div class="flex justify-center gap-3 mb-6 flex-wrap">
+          <button onclick="setDifficulty('kolay')" id="diff-kolay" class="px-5 py-2 rounded-xl font-bold text-sm bg-green-500 hover:bg-green-400 transition-all active:scale-95">🟢 Kolay (4 kart)</button>
+          <button onclick="setDifficulty('orta')" id="diff-orta" class="px-5 py-2 rounded-xl font-bold text-sm bg-yellow-500 hover:bg-yellow-400 transition-all active:scale-95">🟡 Orta (6 kart)</button>
+          <button onclick="setDifficulty('zor')" id="diff-zor" class="px-5 py-2 rounded-xl font-bold text-sm bg-orange-500 hover:bg-orange-400 transition-all active:scale-95">🟠 Zor (8 kart)</button>
+          <button onclick="setDifficulty('uzman')" id="diff-uzman" class="px-5 py-2 rounded-xl font-bold text-sm bg-red-500 hover:bg-red-400 transition-all active:scale-95">🔴 Uzman (10 kart)</button>
+        </div>
+        <!-- PUAN & SÜRE -->
+        <div class="flex justify-center gap-8 mb-6">
+          <div class="bg-black/30 px-6 py-3 rounded-2xl">
+            <p class="text-xs uppercase tracking-widest text-yellow-300 font-bold">PUAN</p>
+            <p id="match-score" class="text-3xl font-black">0</p>
+          </div>
+          <div class="bg-black/30 px-6 py-3 rounded-2xl">
+            <p class="text-xs uppercase tracking-widest text-yellow-300 font-bold">SÜRE</p>
+            <p id="match-timer" class="text-3xl font-black">60</p>
+          </div>
+          <div class="bg-black/30 px-6 py-3 rounded-2xl">
+            <p class="text-xs uppercase tracking-widest text-yellow-300 font-bold">EN YÜKSEK</p>
+            <p id="match-highscore" class="text-3xl font-black">0</p>
+          </div>
+        </div>
+        <div id="match-board" class="grid grid-cols-2 gap-3 mb-6"></div>
+        <p id="match-feedback" class="font-black text-2xl mb-4 h-8 transition-all duration-300"></p>
+        <button onclick="startMatch()" id="match-start-btn"
+                class="bg-white text-teal-700 px-12 py-4 rounded-2xl font-black text-xl hover:bg-yellow-400 hover:text-gray-900 transition-all shadow-xl active:scale-95">
+          <i class="fas fa-play"></i> OYUNU BAŞLAT
+        </button>
+      </div>
+    </div>
+
+    </div> <!-- /section-oyunlar -->
+
+    <!-- ATASÖZÜ BÖLÜMÜ -->
+    <div id="section-atasozleri">
+
+    <!-- KATEGORİLER -->
+    <div class="flex flex-wrap gap-3 justify-center mb-8">
+      <button onclick="filterByCategory('hepsi')" id="cat-hepsi" class="cat-btn px-5 py-2 rounded-2xl font-bold text-sm bg-blue-600 text-white shadow transition-all active:scale-95">🌟 Hepsi</button>
+      <button onclick="filterByCategory('cesaret')" id="cat-cesaret" class="cat-btn px-5 py-2 rounded-2xl font-bold text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-blue-500 hover:text-white shadow transition-all active:scale-95">💪 Cesaret</button>
+      <button onclick="filterByCategory('dostluk')" id="cat-dostluk" class="cat-btn px-5 py-2 rounded-2xl font-bold text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-blue-500 hover:text-white shadow transition-all active:scale-95">🤝 Dostluk</button>
+      <button onclick="filterByCategory('calisma')" id="cat-calisma" class="cat-btn px-5 py-2 rounded-2xl font-bold text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-blue-500 hover:text-white shadow transition-all active:scale-95">⚒️ Çalışma</button>
+      <button onclick="filterByCategory('akil')" id="cat-akil" class="cat-btn px-5 py-2 rounded-2xl font-bold text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-blue-500 hover:text-white shadow transition-all active:scale-95">🧠 Akıl</button>
+      <button onclick="filterByCategory('sabir')" id="cat-sabir" class="cat-btn px-5 py-2 rounded-2xl font-bold text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-blue-500 hover:text-white shadow transition-all active:scale-95">⏳ Sabır</button>
+      <button onclick="filterByCategory('para')" id="cat-para" class="cat-btn px-5 py-2 rounded-2xl font-bold text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-blue-500 hover:text-white shadow transition-all active:scale-95">💰 Para</button>
+      <button onclick="filterByCategory('aile')" id="cat-aile" class="cat-btn px-5 py-2 rounded-2xl font-bold text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-blue-500 hover:text-white shadow transition-all active:scale-95">👨‍👩‍👧 Aile</button>
+    </div>
+
     <!-- ARAMA -->
     <div class="mb-10">
       <div class="relative max-w-3xl mx-auto">
@@ -111,6 +193,21 @@
 
     <!-- KARTLAR -->
     <div id="results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+    </div> <!-- /section-atasozleri -->
+
+    <!-- FAVORİLER BÖLÜMÜ -->
+    <div id="section-favoriler" style="display:none">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-black text-red-500 mb-2">❤️ Favori Atasözlerim</h2>
+        <p class="text-gray-500 dark:text-gray-400">Kalp ikonuna tıklayarak atasözü ekleyebilirsin</p>
+      </div>
+      <div id="fav-results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <div id="fav-empty" class="text-center py-20 text-2xl text-gray-400 font-bold hidden">
+        😕 Henüz favori eklemedin!<br><span class="text-lg font-normal">Atasözleri bölümünden ❤️ ikonuna tıkla</span>
+      </div>
+    </div>
+
   </div>
 
   <!-- FOOTER -->
@@ -965,6 +1062,16 @@
     let currentCorrectProverb = "";
     let fillAnswer = "";
 
+    function skipQuestion() {
+      const feedback = document.getElementById('game-feedback');
+      if (feedback.textContent === '') {
+        feedback.textContent = '⚠️ Önce cevap ver!';
+        feedback.className = 'h-8 font-black text-2xl mt-4 text-yellow-300';
+        return;
+      }
+      nextQuestion();
+    }
+
     function nextQuestion() {
       const feedback = document.getElementById('game-feedback');
       const optionsDiv = document.getElementById('game-options');
@@ -988,10 +1095,13 @@
 
     function checkAnswer(guess, btn) {
       const feedback = document.getElementById('game-feedback');
+      const allBtns = document.getElementById('game-options').querySelectorAll('button');
       if (guess === currentCorrectProverb) {
         feedback.textContent = "🚀 TEBRİKLER! TAM İSABET.";
         feedback.className = "h-8 font-black text-2xl mt-4 text-green-300";
         btn.className = "bg-green-500 text-white p-5 rounded-2xl scale-105 shadow-2xl font-bold transition-all";
+        // Doğru bilince tüm butonları kilitle
+        allBtns.forEach(b => b.disabled = true);
       } else {
         feedback.textContent = "❌ YANLIŞ CEVAP! TEKRAR DENE.";
         feedback.className = "h-8 font-black text-2xl mt-4 text-red-400";
@@ -1041,16 +1151,27 @@
       });
     }
 
-    function createCard(proverb) {
+    function createCard(proverb, isFavPage = false) {
       const card = document.createElement('div');
       card.className = 'card bg-white dark:bg-gray-800 p-7 rounded-3xl shadow-xl cursor-pointer border border-gray-200 dark:border-gray-700';
+      const isFav = favorites.includes(proverb.proverb);
       card.innerHTML = `
         <div class="flex justify-between items-start mb-4">
-          <h3 class="text-2xl font-bold text-blue-700 dark:text-blue-400 leading-tight">"${proverb.proverb}"</h3>
-          <button onclick="copyToClipboard('${proverb.proverb.replace(/'/g, "\\'")}'); event.stopImmediatePropagation();"
-                  class="text-gray-400 hover:text-blue-500 transition-colors p-2">
-            <i class="fas fa-copy text-2xl"></i>
-          </button>
+          <h3 class="text-xl font-bold text-blue-700 dark:text-blue-400 leading-tight">"${proverb.proverb}"</h3>
+          <div class="flex gap-1 ml-2 flex-shrink-0">
+            <button onclick="speakProverb('${proverb.proverb.replace(/'/g, "\\'")}'); event.stopImmediatePropagation();"
+                    class="text-gray-400 hover:text-green-500 transition-colors p-2" title="Sesli oku">
+              <i class="fas fa-volume-up text-xl"></i>
+            </button>
+            <button onclick="toggleFavorite('${proverb.proverb.replace(/'/g, "\\'")}', this); event.stopImmediatePropagation();"
+                    class="fav-btn transition-colors p-2 ${isFav ? 'active text-red-500' : 'text-gray-400 hover:text-red-500'}" title="Favorilere ekle">
+              <i class="fas fa-heart text-xl"></i>
+            </button>
+            <button onclick="copyToClipboard('${proverb.proverb.replace(/'/g, "\\'")}'); event.stopImmediatePropagation();"
+                    class="text-gray-400 hover:text-blue-500 transition-colors p-2" title="Kopyala">
+              <i class="fas fa-copy text-xl"></i>
+            </button>
+          </div>
         </div>
         <p class="text-gray-600 dark:text-gray-300 leading-relaxed">${proverb.meaning}</p>
       `;
@@ -1093,7 +1214,274 @@
       });
     };
 
+    // ====================== FAVORİLER ======================
+    let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+
+    window.toggleFavorite = function(proverb, btn) {
+      const idx = favorites.indexOf(proverb);
+      if (idx === -1) {
+        favorites.push(proverb);
+        btn.className = 'fav-btn active text-red-500 transition-colors p-2';
+      } else {
+        favorites.splice(idx, 1);
+        btn.className = 'fav-btn text-gray-400 hover:text-red-500 transition-colors p-2';
+      }
+      localStorage.setItem('favorites', JSON.stringify(favorites));
+    };
+
+    function renderFavorites() {
+      const favDiv = document.getElementById('fav-results');
+      const emptyDiv = document.getElementById('fav-empty');
+      favDiv.innerHTML = '';
+      const favItems = proverbsData.filter(p => favorites.includes(p.proverb));
+      if (favItems.length === 0) {
+        emptyDiv.classList.remove('hidden');
+      } else {
+        emptyDiv.classList.add('hidden');
+        favItems.forEach(item => favDiv.appendChild(createCard(item, true)));
+      }
+    }
+
+    // ====================== SESLİ OKUMA ======================
+    window.speakProverb = function(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'tr-TR';
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      } else {
+        alert('Tarayıcınız sesli okumayı desteklemiyor.');
+      }
+    };
+
+    // ====================== KARANLIK MOD ======================
+    function toggleDark() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('darkMode', isDark);
+      document.getElementById('dark-toggle').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    // ====================== KATEGORİLER ======================
+    const categories = {
+      cesaret: ['arslan','yiğit','kork','cesur','güç','kahraman','meydan','savaş','düşman','kılıç'],
+      dostluk: ['dost','arkadaş','komşu','yar','sevgi','dostluk','ahbap'],
+      calisma: ['çalış','emek','kazan','iş','ter','yorgun','tembel','çaba'],
+      akil: ['akıl','bilge','bilgi','düşün','akıllı','cahil','öğren','anlayış'],
+      sabir: ['sabır','bekle','zaman','acele','yavaş','ağır','er geç'],
+      para: ['para','altın','mal','servet','zengin','fakir','akçe','para'],
+      aile: ['ana','baba','anne','evlat','oğul','kız','aile','kardeş','ninni'],
+    };
+
+    function filterByCategory(cat) {
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = 'cat-btn px-5 py-2 rounded-2xl font-bold text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-blue-500 hover:text-white shadow transition-all active:scale-95';
+      });
+      document.getElementById('cat-' + cat).className = 'cat-btn px-5 py-2 rounded-2xl font-bold text-sm bg-blue-600 text-white shadow transition-all active:scale-95';
+
+      if (cat === 'hepsi') {
+        renderResults(proverbsData);
+        return;
+      }
+      const keywords = categories[cat] || [];
+      const filtered = proverbsData.filter(item =>
+        keywords.some(kw =>
+          item.proverb.toLowerCase().includes(kw) ||
+          item.meaning.toLowerCase().includes(kw)
+        )
+      );
+      renderResults(filtered);
+    }
+
+    // ====================== EŞLEŞTİRME OYUNU ======================
+    let matchDifficulty = 'kolay';
+    let matchScore = 0;
+    let matchHighScore = 0;
+    let matchTimerInterval = null;
+    let matchTimeLeft = 60;
+    let matchSelected = null;
+    let matchPairs = [];
+    let matchCompleted = [];
+
+    function setDifficulty(level) {
+      clearInterval(matchTimerInterval);
+      matchDifficulty = level;
+      ['kolay','orta','zor','uzman'].forEach(d => {
+        const btn = document.getElementById('diff-' + d);
+        btn.style.opacity = d === level ? '1' : '0.5';
+        btn.style.transform = d === level ? 'scale(1.1)' : 'scale(1)';
+      });
+    }
+
+    function startMatch() {
+      clearInterval(matchTimerInterval);
+      matchScore = 0;
+      matchTimeLeft = 60;
+      matchSelected = null;
+      matchCompleted = [];
+      document.getElementById('match-score').textContent = '0';
+      document.getElementById('match-timer').textContent = '60';
+      document.getElementById('match-feedback').textContent = '';
+      document.getElementById('match-start-btn').textContent = '🔄 YENİDEN BAŞLAT';
+
+      const counts = { kolay: 4, orta: 6, zor: 8, uzman: 10 };
+      const count = counts[matchDifficulty];
+
+      const shuffled = [...proverbsData].sort(() => 0.5 - Math.random()).slice(0, count);
+      matchPairs = shuffled;
+
+      const cards = [];
+      shuffled.forEach((item, i) => {
+        cards.push({ id: i, type: 'proverb', text: item.proverb, pairId: i });
+        cards.push({ id: i + count, type: 'meaning', text: item.meaning, pairId: i });
+      });
+      cards.sort(() => 0.5 - Math.random());
+
+      const board = document.getElementById('match-board');
+      board.innerHTML = '';
+      const cols = count <= 4 ? 2 : count <= 6 ? 2 : 2;
+      board.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+
+      cards.forEach(card => {
+        const btn = document.createElement('button');
+        btn.dataset.id = card.id;
+        btn.dataset.pairId = card.pairId;
+        btn.dataset.type = card.type;
+        btn.textContent = card.text;
+        btn.className = 'match-card bg-white/10 hover:bg-white/20 border border-white/20 p-3 rounded-2xl text-sm font-semibold transition-all active:scale-95 text-left leading-snug';
+        btn.style.minHeight = '70px';
+        btn.onclick = () => selectMatchCard(btn, card);
+        board.appendChild(btn);
+      });
+
+      matchTimerInterval = setInterval(() => {
+        matchTimeLeft--;
+        document.getElementById('match-timer').textContent = matchTimeLeft;
+        if (matchTimeLeft <= 0) {
+          clearInterval(matchTimerInterval);
+          document.getElementById('match-feedback').textContent = `⏰ SÜRE BİTTİ! Puanın: ${matchScore}`;
+          document.getElementById('match-feedback').className = 'font-black text-2xl mb-4 text-red-300 transition-all duration-300';
+          document.querySelectorAll('.match-card').forEach(c => c.disabled = true);
+        }
+      }, 1000);
+    }
+
+    function selectMatchCard(btn, card) {
+      if (btn.disabled || btn.dataset.matched) return;
+
+      if (matchSelected === null) {
+        matchSelected = { btn, card };
+        btn.className = 'match-card bg-yellow-400 text-gray-900 border-2 border-yellow-200 p-3 rounded-2xl text-sm font-black transition-all active:scale-95 text-left leading-snug';
+        return;
+      }
+
+      if (matchSelected.btn === btn) {
+        matchSelected.btn.className = 'match-card bg-white/10 hover:bg-white/20 border border-white/20 p-3 rounded-2xl text-sm font-semibold transition-all active:scale-95 text-left leading-snug';
+        matchSelected = null;
+        return;
+      }
+
+      const prev = matchSelected;
+      matchSelected = null;
+
+      if (prev.card.pairId === card.pairId && prev.card.type !== card.type) {
+        // Doğru eşleşme
+        matchScore += 10;
+        // Her doğruda 10 saniye ekle
+        matchTimeLeft = Math.min(matchTimeLeft + 10, 120);
+        document.getElementById('match-timer').textContent = matchTimeLeft;
+        document.getElementById('match-score').textContent = matchScore;
+        if (matchScore > matchHighScore) {
+          matchHighScore = matchScore;
+          document.getElementById('match-highscore').textContent = matchHighScore;
+        }
+        [prev.btn, btn].forEach(b => {
+          b.className = 'match-card bg-green-500 text-white border-2 border-green-300 p-3 rounded-2xl text-sm font-black transition-all text-left leading-snug';
+          b.disabled = true;
+          b.dataset.matched = 'true';
+        });
+        document.getElementById('match-feedback').textContent = '✅ Doğru! +10 puan, +10 saniye!';
+        document.getElementById('match-feedback').className = 'font-black text-xl mb-4 text-green-300 transition-all duration-300';
+
+        // Tüm eşleştiler mi?
+        const allMatched = document.querySelectorAll('.match-card:not([data-matched])').length === 0;
+        if (allMatched) {
+          document.getElementById('match-feedback').textContent = `🎉 TUR TAMAMLANDI! Yeni tur başlıyor...`;
+          document.getElementById('match-feedback').className = 'font-black text-xl mb-4 text-yellow-300 transition-all duration-300';
+          setTimeout(() => {
+            // Sadece kartları yenile, puan ve süre sıfırlanmasın
+            const counts = { kolay: 4, orta: 6, zor: 8, uzman: 10 };
+            const count = counts[matchDifficulty];
+            const shuffled = [...proverbsData].sort(() => 0.5 - Math.random()).slice(0, count);
+            matchPairs = shuffled;
+            const cards = [];
+            shuffled.forEach((item, i) => {
+              cards.push({ id: i, type: 'proverb', text: item.proverb, pairId: i });
+              cards.push({ id: i + count, type: 'meaning', text: item.meaning, pairId: i });
+            });
+            cards.sort(() => 0.5 - Math.random());
+            const board = document.getElementById('match-board');
+            board.innerHTML = '';
+            board.style.gridTemplateColumns = `repeat(2, 1fr)`;
+            cards.forEach(card => {
+              const btn = document.createElement('button');
+              btn.dataset.id = card.id;
+              btn.dataset.pairId = card.pairId;
+              btn.dataset.type = card.type;
+              btn.textContent = card.text;
+              btn.className = 'match-card bg-white/10 hover:bg-white/20 border border-white/20 p-3 rounded-2xl text-sm font-semibold transition-all active:scale-95 text-left leading-snug';
+              btn.style.minHeight = '70px';
+              btn.onclick = () => selectMatchCard(btn, card);
+              board.appendChild(btn);
+            });
+            matchSelected = null;
+            document.getElementById('match-feedback').textContent = '🆕 Yeni tur! Devam et!';
+          }, 1500);
+        }
+      } else {
+        // Yanlış eşleşme
+        [prev.btn, btn].forEach(b => {
+          b.className = 'match-card bg-red-500/50 border border-red-300 p-3 rounded-2xl text-sm font-semibold transition-all text-left leading-snug';
+        });
+        document.getElementById('match-feedback').textContent = '❌ Yanlış eşleşme!';
+        document.getElementById('match-feedback').className = 'font-black text-xl mb-4 text-red-300 transition-all duration-300';
+        setTimeout(() => {
+          [prev.btn, btn].forEach(b => {
+            if (!b.dataset.matched) {
+              b.className = 'match-card bg-white/10 hover:bg-white/20 border border-white/20 p-3 rounded-2xl text-sm font-semibold transition-all active:scale-95 text-left leading-snug';
+            }
+          });
+        }, 800);
+      }
+    }
+
+    function showSection(section) {
+      document.getElementById('section-oyunlar').style.display = section === 'oyunlar' ? 'block' : 'none';
+      document.getElementById('section-atasozleri').style.display = section === 'atasozleri' ? 'block' : 'none';
+      document.getElementById('section-favoriler').style.display = section === 'favoriler' ? 'block' : 'none';
+      document.getElementById('daily-proverb').parentElement.style.display = section === 'atasozleri' ? 'block' : 'none';
+
+      if (section === 'favoriler') renderFavorites();
+
+      const styles = {
+        atasozleri: 'bg-blue-600 text-white shadow-lg',
+        oyunlar: 'bg-purple-600 text-white shadow-lg',
+        favoriler: 'bg-red-500 text-white shadow-lg',
+      };
+      const defaultStyle = 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200';
+      ['atasozleri','oyunlar','favoriler'].forEach(s => {
+        document.getElementById('nav-' + s).className =
+          `nav-btn px-8 py-3 rounded-2xl font-black text-lg transition-all active:scale-95 flex items-center gap-2 ${section === s ? styles[s] : defaultStyle}`;
+      });
+    }
+
     window.onload = () => {
+      // Karanlık mod yükle
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('dark-toggle').textContent = '☀️';
+      }
       createAlphabet();
       renderResults(proverbsData);
       setupSearch();
@@ -1103,6 +1491,7 @@
       const daily = proverbsData[dayIndex];
       document.getElementById('dp-proverb').textContent = `"${daily.proverb}"`;
       document.getElementById('dp-meaning').textContent = daily.meaning;
+      setDifficulty('kolay');
     };
   </script>
 </body>
